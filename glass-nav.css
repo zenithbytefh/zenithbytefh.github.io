@@ -1,0 +1,120 @@
+/* =========================================================
+   Zenith Byte FH — Glassy Navigation Tabs (Modular CSS)
+   Link inside <head>: <link rel="stylesheet" href="glass-nav.css">
+   ========================================================= */
+
+.glass-nav-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  width: min(94vw, 440px);
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55),
+              inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+/* Sliding glowing spotlight indicator behind the active tab */
+.glass-nav-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: 72px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0.34) 0%,
+    rgba(16, 185, 129, 0.16) 72%,
+    rgba(16, 185, 129, 0.04) 100%
+  );
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.42),
+              inset 0 2px 10px rgba(255, 255, 255, 0.22);
+  transition: transform 0.42s cubic-bezier(0.34, 1.4, 0.64, 1), width 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Top beam highlight on the sliding pill (like V5 spotlight) */
+.glass-nav-indicator::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 22%;
+  right: 22%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #7dd3fc, #6ee7b7, transparent);
+  box-shadow: 0 0 12px #38bdf8;
+}
+
+.glass-nav-item {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 4px;
+  color: #94a3b8;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.glass-nav-item svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+}
+
+.glass-nav-item:hover {
+  color: #e2e8f0;
+}
+
+.glass-nav-item.active {
+  color: #f8fafc;
+}
+
+.glass-nav-item.active svg {
+  transform: translateY(-2px) scale(1.1);
+  color: #7dd3fc;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.7));
+}
+
+/* Give page bottom breathing room so dock never hides footer text */
+body {
+  padding-bottom: 92px;
+}
+
+/* Smooth glass pill upgrade for existing buttons in index.html */
+.btn, .filter-btn, .lang-btn {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.25s ease,
+              border-color 0.25s ease;
+}
+
+.btn:hover, .filter-btn:hover, .lang-btn:hover {
+  transform: translateY(-2px);
+}
