@@ -31,59 +31,7 @@
     // Safety fallback if load already fired
     setTimeout(hide, 1200);
   }
-
-  /* ---------- 2. Morphing / Typing Hero Headline ---------- */
-  function initTypingHeadline() {
-    const heroH1 = document.querySelector("#home h1");
-    if (!heroH1 || document.querySelector(".zb-typing-wrap")) return;
-
-    const wrap = document.createElement("div");
-    wrap.className = "zb-typing-wrap";
-    wrap.innerHTML = `<span class="zb-typing-text"></span><span class="zb-typing-caret" aria-hidden="true"></span>`;
-    heroH1.appendChild(wrap);
-
-    const textEl = wrap.querySelector(".zb-typing-text");
-    const phrasesEn = [
-      "Mobile Apps (Flutter & Dart)",
-      "Strategy & Offline Games",
-      "Security-First Web Systems",
-      "HSC ICT EdTech Tools"
-    ];
-    const phrasesBn = [
-      "আধুনিক মোবাইল অ্যাপ (Flutter)",
-      "স্ট্র্যাটেজি ও অফলাইন গেম",
-      "নিরাপদ ওয়েব সিস্টেম ও API",
-      "HSC ICT শিক্ষা প্ল্যাটফর্ম"
-    ];
-
-    let pIdx = 0;
-    let cIdx = 0;
-    let deleting = false;
-
-    function tick() {
-      const list = isBangla() ? phrasesBn : phrasesEn;
-      const word = list[pIdx % list.length];
-      if (!deleting) {
-        cIdx++;
-        textEl.textContent = word.slice(0, cIdx);
-        if (cIdx >= word.length) {
-          deleting = true;
-          return setTimeout(tick, 1450);
-        }
-        return setTimeout(tick, 58);
-      } else {
-        cIdx--;
-        textEl.textContent = word.slice(0, cIdx);
-        if (cIdx <= 0) {
-          deleting = false;
-          pIdx = (pIdx + 1) % list.length;
-          return setTimeout(tick, 280);
-        }
-        return setTimeout(tick, 32);
-      }
-    }
-    tick();
-  }
+  /* ---------- 2. Typing Headline removed per user request (prevents layout jump) ---------- */
 
   /* ---------- 3. Floating 3D Phone Mockup Carousel ---------- */
   function initPhoneMockup() {
@@ -215,7 +163,6 @@
 
   function boot() {
     initPreloader();
-    initTypingHeadline();
     initPhoneMockup();
     initTechMarquee();
     initBentoGrid();
