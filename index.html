@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -10,17 +11,17 @@
     :root {
       --bg: #050a14;
       --bg-alt: #0a1222;
-      --card: rgba(15, 23, 42, 0.78);
-      --card-hover: rgba(20, 32, 58, 0.92);
+      --card: rgba(15, 23, 42, 0.8);
+      --card-hover: rgba(20, 32, 58, 0.94);
       --border: rgba(56, 189, 248, 0.16);
-      --border-strong: rgba(56, 189, 248, 0.42);
+      --border-strong: rgba(56, 189, 248, 0.44);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #10b981;
       --accent-2: #38bdf8;
       --warn: #f59e0b;
       --radius: 18px;
-      --shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,9 +35,13 @@
       color: var(--text);
       line-height: 1.65;
       overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     a { color: inherit; text-decoration: none; }
+    main { flex: 1; }
 
     .container {
       width: 100%;
@@ -50,13 +55,13 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(5, 10, 20, 0.86);
+      background: rgba(5, 10, 20, 0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav {
-      height: 70px;
+      height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -66,16 +71,17 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       font-weight: 800;
       font-size: 1.15rem;
       letter-spacing: -0.02em;
+      cursor: pointer;
     }
 
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #031217;
       display: grid;
@@ -83,6 +89,16 @@
       font-weight: 900;
       font-size: 0.95rem;
       box-shadow: 0 0 22px rgba(16, 185, 129, 0.35);
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .brand span.sub {
@@ -111,7 +127,7 @@
     }
 
     .lang-btn {
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       color: var(--accent-2);
       border: 1px solid var(--border-strong);
       padding: 7px 14px;
@@ -140,7 +156,7 @@
       gap: 8px;
       padding: 12px 24px;
       border-radius: 12px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
       border: 1px solid transparent;
@@ -161,7 +177,7 @@
     }
 
     .btn-outline {
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(15, 23, 42, 0.72);
       color: var(--text);
       border-color: var(--border-strong);
     }
@@ -171,9 +187,24 @@
       color: var(--accent);
     }
 
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      border-radius: 10px;
+    }
+
+    /* View Switching */
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.28s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     /* Hero */
     .hero {
-      padding: 72px 0 56px;
+      padding: 68px 0 54px;
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
       gap: 40px;
@@ -208,17 +239,17 @@
     }
 
     .hero p {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: var(--muted);
       max-width: 580px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 34px;
+      margin-bottom: 32px;
     }
 
     .stats {
@@ -287,18 +318,25 @@
     }
 
     .stack-row {
-      background: rgba(5, 10, 20, 0.68);
+      background: rgba(5, 10, 20, 0.72);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 13px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.18s;
     }
 
-    .stack-row .title { font-weight: 700; font-size: 0.95rem; }
-    .stack-row .desc { font-size: 0.78rem; color: var(--muted); }
+    .stack-row:hover {
+      border-color: var(--accent-2);
+      transform: translateX(3px);
+    }
+
+    .stack-row .title { font-weight: 700; font-size: 0.94rem; }
+    .stack-row .desc { font-size: 0.77rem; color: var(--muted); }
 
     .badge {
       padding: 4px 10px;
@@ -306,6 +344,9 @@
       font-size: 0.72rem;
       font-weight: 700;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .badge-live { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
@@ -313,9 +354,7 @@
     .badge-design { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
 
     /* Sections */
-    section {
-      padding: 68px 0;
-    }
+    section { padding: 66px 0; }
 
     section.alt {
       background: rgba(10, 18, 34, 0.65);
@@ -324,7 +363,7 @@
     }
 
     .sec-head {
-      max-width: 680px;
+      max-width: 700px;
       margin-bottom: 34px;
     }
 
@@ -343,10 +382,7 @@
       margin-bottom: 10px;
     }
 
-    .sec-head p {
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
+    .sec-head p { color: var(--muted); font-size: 0.98rem; }
 
     /* Filter Bar */
     .filters {
@@ -373,7 +409,7 @@
       border-color: transparent;
     }
 
-    /* Portfolio Grid */
+    /* Grids & Cards */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -403,15 +439,24 @@
       background: var(--card-hover);
     }
 
-    .card-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
+    .app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid var(--border);
       display: grid;
       place-items: center;
-      font-size: 1.35rem;
+      font-size: 1.55rem;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .card-top {
@@ -421,15 +466,8 @@
       gap: 10px;
     }
 
-    .card h3 {
-      font-size: 1.18rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      flex: 1;
-    }
+    .card h3 { font-size: 1.18rem; }
+    .card p { color: var(--muted); font-size: 0.9rem; flex: 1; }
 
     .tags {
       display: flex;
@@ -446,25 +484,19 @@
       border-radius: 8px;
     }
 
-    .card-link {
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
       margin-top: 6px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--accent-2);
-      background: none;
-      border: none;
-      text-align: left;
-      cursor: pointer;
-      padding: 0;
     }
 
-    .card-link:hover { color: var(--accent); }
-
-    /* Security Grid */
+    /* Security Features */
     .sec-feature {
       display: flex;
       gap: 14px;
       align-items: flex-start;
+      flex-direction: row;
     }
 
     .sec-num {
@@ -486,14 +518,14 @@
       border-radius: 22px;
       padding: 32px;
       display: grid;
-      grid-template-columns: 110px 1fr;
+      grid-template-columns: 112px 1fr;
       gap: 24px;
       align-items: center;
     }
 
     .avatar {
-      width: 110px;
-      height: 110px;
+      width: 112px;
+      height: 112px;
       border-radius: 24px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #031217;
@@ -501,6 +533,303 @@
       place-items: center;
       font-size: 2.2rem;
       font-weight: 900;
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Detail Page View (Apps & Services) */
+    .detail-page {
+      padding: 40px 0 72px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-2);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+
+    .breadcrumb:hover { border-color: var(--accent); color: var(--accent); }
+
+    .detail-hero {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.1), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .detail-logo {
+      width: 118px;
+      height: 118px;
+      border-radius: 28px;
+      background: rgba(5, 10, 20, 0.85);
+      border: 2px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .detail-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .detail-hero h1 {
+      font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+      margin: 10px 0 8px;
+    }
+
+    .detail-hero p {
+      color: #cbd5e1;
+      font-size: 1rem;
+      max-width: 720px;
+      margin-bottom: 18px;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .meta-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .meta-box span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .meta-box strong {
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .detail-body-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 22px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .feature-list li {
+      background: rgba(5, 10, 20, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: rgba(5, 10, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-2);
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Play Store Button */
+    .btn-play {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.18);
+      padding: 10px 18px;
+      gap: 10px;
+    }
+    .btn-play:hover {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .btn-play .play-sub {
+      display: block;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .btn-play .play-main {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    /* Screenshot Gallery */
+    .gallery-section {
+      margin-top: 26px;
+    }
+    .gallery-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .shot-card {
+      aspect-ratio: 9 / 16;
+      max-height: 390px;
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.95), rgba(5, 10, 20, 0.98));
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+    .shot-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .shot-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .shot-placeholder .shot-icon {
+      font-size: 1.8rem;
+      opacity: 0.85;
+    }
+    .shot-placeholder code {
+      font-size: 0.72rem;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 300;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #fff;
+      border: 1px solid var(--border);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 680px) {
+      .gallery-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .other-apps {
+      margin-top: 40px;
     }
 
     /* Contact Form */
@@ -556,60 +885,13 @@
       min-height: 22px;
     }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 200;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 540px;
-      background: #0b1324;
-      border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-      position: relative;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      background: rgba(15, 23, 42, 0.9);
-      color: var(--text);
-      border: 1px solid var(--border);
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 1.1rem;
-    }
-
-    .modal h3 { font-size: 1.4rem; margin-bottom: 8px; }
-    .modal ul {
-      margin: 14px 0 18px 20px;
-      color: #cbd5e1;
-      font-size: 0.92rem;
-    }
-    .modal li { margin-bottom: 6px; }
-
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0;
       color: var(--muted);
       font-size: 0.86rem;
+      margin-top: auto;
     }
 
     .footer-inner {
@@ -624,14 +906,15 @@
     @media (max-width: 960px) {
       .hero { grid-template-columns: 1fr; padding-top: 48px; }
       .grid-3 { grid-template-columns: repeat(2, 1fr); }
-      .contact-grid { grid-template-columns: 1fr; }
+      .contact-grid, .detail-body-grid { grid-template-columns: 1fr; }
+      .meta-strip { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 680px) {
       nav.links {
         display: none;
         position: absolute;
-        top: 70px;
+        top: 72px;
         left: 0;
         right: 0;
         background: #070e1c;
@@ -644,8 +927,9 @@
       .menu-btn { display: inline-block; }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      .founder-card { grid-template-columns: 1fr; text-align: center; }
-      .avatar { margin: 0 auto; }
+      .founder-card, .detail-hero { grid-template-columns: 1fr; text-align: center; }
+      .avatar, .detail-logo { margin: 0 auto; }
+      .detail-hero .tags, .detail-hero .card-actions { justify-content: center; }
     }
   </style>
 </head>
@@ -653,8 +937,8 @@
 
   <header>
     <div class="container nav">
-      <a href="#home" class="brand">
-        <div class="brand-logo">ZB</div>
+      <a href="#/" class="brand">
+        <div class="brand-logo" data-logo="images/logo.png" data-fallback="ZB">ZB</div>
         <div>
           Zenith Byte FH
           <span class="sub" data-bn="বাংলাদেশ · অ্যাপ ও সফটওয়্যার স্টুডিও" data-en="Bangladesh · App & Software Studio">বাংলাদেশ · অ্যাপ ও সফটওয়্যার স্টুডিও</span>
@@ -662,11 +946,12 @@
       </a>
 
       <nav class="links" id="navLinks">
-        <a href="#apps" data-bn="অ্যাপ ও প্রজেক্ট" data-en="Apps & Projects">অ্যাপ ও প্রজেক্ট</a>
-        <a href="#services" data-bn="সেবাসমূহ" data-en="Services">সেবাসমূহ</a>
-        <a href="#security" data-bn="সিকিউরিটি" data-en="Security">সিকিউরিটি</a>
-        <a href="#about" data-bn="সম্পর্কে" data-en="About">সম্পর্কে</a>
-        <a href="#contact" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a>
+        <a href="#/" data-nav="home" data-bn="হোম" data-en="Home">হোম</a>
+        <a href="#apps" data-nav="section" data-bn="অ্যাপ ও প্রজেক্ট" data-en="Apps & Projects">অ্যাপ ও প্রজেক্ট</a>
+        <a href="#services" data-nav="section" data-bn="সেবাসমূহ" data-en="Services">সেবাসমূহ</a>
+        <a href="#security" data-nav="section" data-bn="সিকিউরিটি" data-en="Security">সিকিউরিটি</a>
+        <a href="#about" data-nav="section" data-bn="সম্পর্কে" data-en="About">সম্পর্কে</a>
+        <a href="#contact" data-nav="section" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a>
       </nav>
 
       <div class="nav-actions">
@@ -677,265 +962,248 @@
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="container hero" id="home">
-      <div>
-        <div class="pill" data-bn="🚀 বাংলাদেশের আধুনিক মোবাইল অ্যাপ ও গেম ডেভেলপমেন্ট কোম্পানি" data-en="🚀 Modern Mobile App & Game Studio from Bangladesh">
-          🚀 বাংলাদেশের আধুনিক মোবাইল অ্যাপ ও গেম ডেভেলপমেন্ট কোম্পানি
-        </div>
-        <h1>
-          <span data-bn="ভবিষ্যতের ডিজিটাল অভিজ্ঞতা গড়ে তুলছে" data-en="Building Next-Generation Digital Products with">ভবিষ্যতের ডিজিটাল অভিজ্ঞতা গড়ে তুলছে</span>
-          <span class="grad">Zenith Byte FH</span>
-        </h1>
-        <p data-bn="মোবাইল অ্যাপ, ইন্টার‍্যাক্টিভ গেম, ফুল-স্ট্যাক নিরাপদ ওয়েব সিস্টেম এবং HSC ICT শিক্ষার্থীদের জন্য আধুনিক শিক্ষামূলক প্ল্যাটফর্ম—সবকিছুই এক ছাদের নিচে।"
-           data-en="Mobile apps, interactive games, security-first full-stack web systems, and modern ICT education platforms—engineered from Barguna, Bangladesh.">
-          মোবাইল অ্যাপ, ইন্টার‍্যাক্টিভ গেম, ফুল-স্ট্যাক নিরাপদ ওয়েব সিস্টেম এবং HSC ICT শিক্ষার্থীদের জন্য আধুনিক শিক্ষামূলক প্ল্যাটফর্ম—সবকিছুই এক ছাদের নিচে।
-        </p>
-
-        <div class="hero-cta">
-          <a href="#apps" class="btn btn-primary" data-bn="আমাদের অ্যাপস দেখুন →" data-en="Explore Our Apps →">আমাদের অ্যাপস দেখুন →</a>
-          <a href="#contact" class="btn btn-outline" data-bn="যোগাযোগ করুন" data-en="Get in Touch">যোগাযোগ করুন</a>
-        </div>
-
-        <div class="stats">
-          <div class="stat-card">
-            <strong>2+</strong>
-            <span data-bn="Play Store প্রকাশিত" data-en="Published on Play Store">Play Store প্রকাশিত</span>
-          </div>
-          <div class="stat-card">
-            <strong>3+</strong>
-            <span data-bn="চলমান প্রজেক্ট" data-en="Active Projects">চলমান প্রজেক্ট</span>
-          </div>
-          <div class="stat-card">
-            <strong>100%</strong>
-            <span data-bn="সিকিউরিটি-ফার্স্ট কোড" data-en="Security-First Code">সিকিউরিটি-ফার্স্ট কোড</span>
-          </div>
-          <div class="stat-card">
-            <strong>24/7</strong>
-            <span data-bn="ক্লাউড ও API রেডি" data-en="Cloud & API Ready">ক্লাউড ও API রেডি</span>
-          </div>
-        </div>
-      </div>
-
-      <aside class="hero-panel">
-        <div class="panel-top">
-          <span data-bn="সিস্টেম স্ট্যাটাস" data-en="Product Pipeline">সিস্টেম স্ট্যাটাস</span>
-          <span class="live-dot" data-bn="সক্রিয়" data-en="Active">সক্রিয়</span>
-        </div>
-        <div class="stack-list">
-          <div class="stack-row">
-            <div>
-              <div class="title">Love Byte &amp; Islamic Byte</div>
-              <div class="desc" data-bn="Google Play-তে প্রকাশিত" data-en="Live on Google Play">Google Play-তে প্রকাশিত</div>
-            </div>
-            <span class="badge badge-live" data-bn="লাইভ" data-en="Live">লাইভ</span>
-          </div>
-          <div class="stack-row">
-            <div>
-              <div class="title">Pocket Paradox</div>
-              <div class="desc" data-bn="মাল্টিপ্লেয়ার স্ট্র্যাটেজি গেম (Flutter)" data-en="Multiplayer Strategy Game (Flutter)">মাল্টিপ্লেয়ার স্ট্র্যাটেজি গেম (Flutter)</div>
-            </div>
-            <span class="badge badge-dev" data-bn="কোডিং" data-en="In Dev">কোডিং</span>
-          </div>
-          <div class="stack-row">
-            <div>
-              <div class="title">Swachha Bangla (স্বচ্ছ বাংলা)</div>
-              <div class="desc" data-bn="সিভিক ট্রান্সপারেন্সি অ্যাপ" data-en="Civic Transparency Platform">সিভিক ট্রান্সপারেন্সি অ্যাপ</div>
-            </div>
-            <span class="badge badge-design" data-bn="ব্লুপ্রিন্ট" data-en="Blueprint">ব্লুপ্রিন্ট</span>
-          </div>
-          <div class="stack-row">
-            <div>
-              <div class="title">Success Byte Academy</div>
-              <div class="desc" data-bn="HSC HTML লাইভ প্র্যাকটিস ল্যাব" data-en="HSC HTML Live Practice Lab">HSC HTML লাইভ প্র্যাকটিস ল্যাব</div>
-            </div>
-            <span class="badge badge-live" data-bn="অনলাইন" data-en="Online">অনলাইন</span>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <!-- Dynamic Apps & Projects -->
-    <section class="alt" id="apps">
-      <div class="container">
-        <div class="sec-head">
-          <span class="kicker" data-bn="পোর্টফোলিও" data-en="Portfolio">পোর্টফোলিও</span>
-          <h2 data-bn="আমাদের অ্যাপস, গেমস ও উদ্যোগসমূহ" data-en="Our Apps, Games & Initiatives">আমাদের অ্যাপস, গেমস ও উদ্যোগসমূহ</h2>
-          <p data-bn="প্রতিটি প্রজেক্ট বাংলা ও আন্তর্জাতিক ব্যবহারকারীদের কথা মাথায় রেখে আধুনিক Flutter, Firebase এবং নিরাপদ ব্যাকএন্ড আর্কিটেকচারে তৈরি।"
-             data-en="Built with Flutter, Firebase, Cloudflare R2, and security-hardened Python APIs for users in Bangladesh and beyond.">
-            প্রতিটি প্রজেক্ট বাংলা ও আন্তর্জাতিক ব্যবহারকারীদের কথা মাথায় রেখে আধুনিক Flutter, Firebase এবং নিরাপদ ব্যাকএন্ড আর্কিটেকচারে তৈরি।
-          </p>
-        </div>
-
-        <div class="filters" id="filterBar">
-          <button class="filter-btn active" data-filter="all" data-bn="সবগুলো" data-en="All">সবগুলো</button>
-          <button class="filter-btn" data-filter="published" data-bn="প্রকাশিত" data-en="Published">প্রকাশিত</button>
-          <button class="filter-btn" data-filter="development" data-bn="চলমান প্রজেক্ট" data-en="In Progress">চলমান প্রজেক্ট</button>
-          <button class="filter-btn" data-filter="education" data-bn="শিক্ষা" data-en="Education">শিক্ষা</button>
-        </div>
-
-        <div class="grid-3" id="projectsGrid"></div>
-      </div>
-    </section>
-
-    <!-- Services -->
-    <section id="services">
-      <div class="container">
-        <div class="sec-head">
-          <span class="kicker" data-bn="সেবাসমূহ" data-en="Services">সেবাসমূহ</span>
-          <h2 data-bn="আমরা যে প্রযুক্তিসেবা দিয়ে থাকি" data-en="What We Build at Zenith Byte FH">আমরা যে প্রযুক্তিসেবা দিয়ে থাকি</h2>
-        </div>
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-icon">📱</div>
-            <h3 data-bn="মোবাইল অ্যাপ ডেভেলপমেন্ট (Flutter)" data-en="Mobile App Development (Flutter)">মোবাইল অ্যাপ ডেভেলপমেন্ট (Flutter)</h3>
-            <p data-bn="দ্রুতগতির, বাংলা ও ইংরেজি সাপোর্টেড Android অ্যাপ তৈরি—অফলাইন সাপোর্ট, AdMob ও ক্লাউড ইন্টিগ্রেশনসহ।"
-               data-en="Fast, bilingual Android apps built with Flutter & Dart featuring offline capability, Firebase sync, and clean AdMob integration.">
-              দ্রুতগতির, বাংলা ও ইংরেজি সাপোর্টেড Android অ্যাপ তৈরি—অফলাইন সাপোর্ট, AdMob ও ক্লাউড ইন্টিগ্রেশনসহ।
-            </p>
-          </div>
-          <div class="card">
-            <div class="card-icon">🎮</div>
-            <h3 data-bn="মোবাইল গেম ডিজাইন ও ইঞ্জিন" data-en="Mobile Game Design & Strategy Engines">মোবাইল গেম ডিজাইন ও ইঞ্জিন</h3>
-            <p data-bn="দেশীয় বোর্ড গেম থেকে শুরু করে রিয়েল-টাইম মাল্টিপ্লেয়ার স্ট্র্যাটেজি গেমের সম্পূর্ণ আর্কিটেকচার ও ডেভেলপমেন্ট।"
-               data-en="From classic Bangladeshi board games to real-time multiplayer political and strategy simulations with AI opponents.">
-              দেশীয় বোর্ড গেম থেকে শুরু করে রিয়েল-টাইম মাল্টিপ্লেয়ার স্ট্র্যাটেজি গেমের সম্পূর্ণ আর্কিটেকচার ও ডেভেলপমেন্ট।
-            </p>
-          </div>
-          <div class="card">
-            <div class="card-icon">🔐</div>
-            <h3 data-bn="নিরাপদ Python (FastAPI) ব্যাকএন্ড ও ওয়েব" data-en="Secure Python (FastAPI) Backends & Web">নিরাপদ Python (FastAPI) ব্যাকএন্ড ও ওয়েব</h3>
-            <p data-bn="SQL ইনজেকশন ও XSS সুরক্ষা, রেট-লিমিটিং, এবং কঠোর ডেটা ভ্যালিডেশনসহ স্কেলেবল ওয়েব ও REST API।"
-               data-en="Production-ready REST APIs and responsive websites hardened with CSP headers, Pydantic validation, and rate limiting.">
-              SQL ইনজেকশন ও XSS সুরক্ষা, রেট-লিমিটিং, এবং কঠোর ডেটা ভ্যালিডেশনসহ স্কেলেবল ওয়েব ও REST API।
-            </p>
-          </div>
-          <div class="card">
-            <div class="card-icon">🎓</div>
-            <h3 data-bn="প্রযুক্তি শিক্ষা ও HSC ICT ল্যাব" data-en="Tech Education & HSC ICT Labs">প্রযুক্তি শিক্ষা ও HSC ICT ল্যাব</h3>
-            <p data-bn="Success Byte Academy-র মাধ্যমে শিক্ষার্থীদের হাতে-কলমে HTML, CSS এবং প্রোগ্রামিং শেখার ইন্টার‍্যাক্টিভ প্ল্যাটফর্ম।"
-               data-en="Hands-on interactive browser labs for HSC ICT students through Success Byte Academy.">
-              Success Byte Academy-র মাধ্যমে শিক্ষার্থীদের হাতে-কলমে HTML, CSS এবং প্রোগ্রামিং শেখার ইন্টার‍্যাক্টিভ প্ল্যাটফর্ম।
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Security Section -->
-    <section class="alt" id="security">
-      <div class="container">
-        <div class="sec-head">
-          <span class="kicker" data-bn="নিরাপত্তা ও মান" data-en="Security & Standards">নিরাপত্তা ও মান</span>
-          <h2 data-bn="কেন Zenith Byte FH-এর আর্কিটেকচার নিরাপদ?" data-en="Engineered with Enterprise-Grade Security">কেন Zenith Byte FH-এর আর্কিটেকচার নিরাপদ?</h2>
-          <p data-bn="পাইথন (FastAPI) ব্যাকএন্ডে প্রতিটি অনুরোধ কঠোর নিরাপত্তা স্তরের মধ্য দিয়ে যাচাই করা হয়।"
-             data-en="Every request through the accompanying Python FastAPI backend passes strict defensive layers.">
-            পাইথন (FastAPI) ব্যাকএন্ডে প্রতিটি অনুরোধ কঠোর নিরাপত্তা স্তরের মধ্য দিয়ে যাচাই করা হয়।
-          </p>
-        </div>
-
-        <div class="grid-3">
-          <div class="card sec-feature">
-            <div class="sec-num">01</div>
-            <div>
-              <h3>Security Headers</h3>
-              <p data-bn="CSP, X-Frame-Options (DENY), HSTS ও nosniff হেডার XSS এবং ক্লিকজ্যাকিং প্রতিরোধ করে।"
-                 data-en="CSP, X-Frame-Options: DENY, HSTS, and nosniff headers block XSS and clickjacking attacks.">
-                CSP, X-Frame-Options (DENY), HSTS ও nosniff হেডার XSS এবং ক্লিকজ্যাকিং প্রতিরোধ করে।
-              </p>
-            </div>
-          </div>
-          <div class="card sec-feature">
-            <div class="sec-num">02</div>
-            <div>
-              <h3>Zero SQL Injection</h3>
-              <p data-bn="সকল ডেটাবেজ কুয়েরি Parameterized SQLite/PostgreSQL দিয়ে চালানো হয়, সরাসরি স্ট্রিং যুক্ত করা হয় না।"
-                 data-en="All database operations strictly use parameterized queries—never raw string concatenation.">
-                সকল ডেটাবেজ কুয়েরি Parameterized SQLite/PostgreSQL দিয়ে চালানো হয়, সরাসরি স্ট্রিং যুক্ত করা হয় না।
-              </p>
-            </div>
-          </div>
-          <div class="card sec-feature">
-            <div class="sec-num">03</div>
-            <div>
-              <h3>Rate Limiting &amp; Honeypot</h3>
-              <p data-bn="একই IP থেকে অতিরিক্ত রিকোয়েস্ট আটকাতে Rate Limiter এবং বট স্প্যাম ধরতে লুকানো Honeypot ফিল্ড।"
-                 data-en="Built-in IP rate limiting stops abuse/DDoS bursts, while a hidden honeypot field traps spam bots.">
-                একই IP থেকে অতিরিক্ত রিকোয়েস্ট আটকাতে Rate Limiter এবং বট স্প্যাম ধরতে লুকানো Honeypot ফিল্ড।
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About / Founder -->
-    <section id="about">
-      <div class="container">
-        <div class="founder-card">
-          <div class="avatar">AH</div>
-          <div>
-            <span class="kicker" style="color:var(--accent);font-size:0.78rem;font-weight:700;letter-spacing:0.12em;" data-bn="প্রতিষ্ঠাতা ও প্রধান ডেভেলপার" data-en="FOUNDER &amp; LEAD DEVELOPER">প্রতিষ্ঠাতা ও প্রধান ডেভেলপার</span>
-            <h2 style="margin:6px 0 8px;" data-bn="মোঃ আবদুল হাদী (Md. Abdul Hadie)" data-en="Md. Abdul Hadie">মোঃ আবদুল হাদী (Md. Abdul Hadie)</h2>
-            <p style="color:#cbd5e1;font-size:0.95rem;"
-               data-bn="বরগুনা সদর, বাংলাদেশ থেকে পরিচালিত Zenith Byte FH-এর প্রতিষ্ঠাতা, একক মোবাইল অ্যাপ ডেভেলপার এবং বিজ্ঞান ও HSC ICT শিক্ষক। লক্ষ্য হলো বাংলাভাষী মানুষ ও শিক্ষার্থীদের জন্য সহজ, নিরাপদ ও কার্যকর ডিজিটাল পণ্য তৈরি করা।"
-               data-en="Founder and solo mobile app developer of Zenith Byte FH, based in Barguna Sadar, Bangladesh, alongside teaching Science and HSC ICT. Focused on building practical, secure, Bengali-first software and educational tools.">
-              বরগুনা সদর, বাংলাদেশ থেকে পরিচালিত Zenith Byte FH-এর প্রতিষ্ঠাতা, একক মোবাইল অ্যাপ ডেভেলপার এবং বিজ্ঞান ও HSC ICT শিক্ষক। লক্ষ্য হলো বাংলাভাষী মানুষ ও শিক্ষার্থীদের জন্য সহজ, নিরাপদ ও কার্যকর ডিজিটাল পণ্য তৈরি করা।
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="alt" id="contact">
-      <div class="container contact-grid">
+    <!-- ================= HOME VIEW ================= -->
+    <div id="homeView" class="view active">
+      <section class="container hero" id="home">
         <div>
-          <span class="kicker" style="color:var(--accent);font-size:0.8rem;font-weight:700;letter-spacing:0.12em;" data-bn="যোগাযোগ" data-en="CONTACT">যোগাযোগ</span>
-          <h2 style="font-size:2rem;margin:8px 0 12px;" data-bn="আপনার প্রজেক্ট বা মতামত আমাদের জানান" data-en="Let’s Build Something Impactful Together">আপনার প্রজেক্ট বা মতামত আমাদের জানান</h2>
-          <p style="color:var(--muted);margin-bottom:20px;"
-             data-bn="নতুন অ্যাপ আইডিয়া, সহযোগিতা, কিংবা Success Byte Academy সম্পর্কে জানতে নিচের ফর্মটি পূরণ করুন। এটি সরাসরি Python FastAPI ব্যাকএন্ড (/api/contact)-এর সাথে যুক্ত হতে পারে।"
-             data-en="Reach out for app collaborations, inquiries, or Success Byte Academy details. Ready to wire directly to the Python FastAPI /api/contact endpoint.">
-            নতুন অ্যাপ আইডিয়া, সহযোগিতা, কিংবা Success Byte Academy সম্পর্কে জানতে নিচের ফর্মটি পূরণ করুন। এটি সরাসরি Python FastAPI ব্যাকএন্ড (/api/contact)-এর সাথে যুক্ত হতে পারে।
+          <div class="pill" data-bn="🚀 বাংলাদেশের আধুনিক মোবাইল অ্যাপ ও গেম ডেভেলপমেন্ট কোম্পানি" data-en="🚀 Modern Mobile App & Game Studio from Bangladesh">
+            🚀 বাংলাদেশের আধুনিক মোবাইল অ্যাপ ও গেম ডেভেলপমেন্ট কোম্পানি
+          </div>
+          <h1>
+            <span data-bn="ভবিষ্যতের ডিজিটাল অভিজ্ঞতা গড়ে তুলছে" data-en="Building Next-Generation Digital Products with">ভবিষ্যতের ডিজিটাল অভিজ্ঞতা গড়ে তুলছে</span>
+            <span class="grad">Zenith Byte FH</span>
+          </h1>
+          <p data-bn="মোবাইল অ্যাপ, ইন্টার‍্যাক্টিভ গেম, ফুল-স্ট্যাক নিরাপদ ওয়েব সিস্টেম এবং HSC ICT শিক্ষার্থীদের জন্য আধুনিক শিক্ষামূলক প্ল্যাটফর্ম—যেকোনো অ্যাপ বা সেবায় ক্লিক করে তার পূর্ণাঙ্গ বিবরণ দেখুন।"
+             data-en="Mobile apps, interactive games, security-first web systems, and ICT education platforms—click any app or service to open its dedicated detail page.">
+            মোবাইল অ্যাপ, ইন্টার‍্যাক্টিভ গেম, ফুল-স্ট্যাক নিরাপদ ওয়েব সিস্টেম এবং HSC ICT শিক্ষার্থীদের জন্য আধুনিক শিক্ষামূলক প্ল্যাটফর্ম—যেকোনো অ্যাপ বা সেবায় ক্লিক করে তার পূর্ণাঙ্গ বিবরণ দেখুন।
           </p>
-          <div class="card" style="padding:18px;">
-            <p style="color:#cbd5e1;font-size:0.9rem;">
-              📍 <strong data-bn="ঠিকানা:" data-en="Location:">ঠিকানা:</strong> <span data-bn="বরগুনা সদর, বাংলাদেশ" data-en="Barguna Sadar, Bangladesh">বরগুনা সদর, বাংলাদেশ</span><br>
-              🌐 <strong data-bn="শিক্ষা ল্যাব:" data-en="HTML Lab:">শিক্ষা ল্যাব:</strong> <a href="https://success-byte-academy.github.io/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-2);">success-byte-academy.github.io</a>
-            </p>
+
+          <div class="hero-cta">
+            <a href="#apps" class="btn btn-primary" data-nav="section" data-bn="আমাদের অ্যাপস দেখুন →" data-en="Explore Our Apps →">আমাদের অ্যাপস দেখুন →</a>
+            <a href="#services" class="btn btn-outline" data-nav="section" data-bn="সেবাসমূহ দেখুন" data-en="Explore Services">সেবাসমূহ দেখুন</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat-card">
+              <strong>2+</strong>
+              <span data-bn="Play Store প্রকাশিত" data-en="Published on Play Store">Play Store প্রকাশিত</span>
+            </div>
+            <div class="stat-card">
+              <strong>3+</strong>
+              <span data-bn="চলমান প্রজেক্ট" data-en="Active Projects">চলমান প্রজেক্ট</span>
+            </div>
+            <div class="stat-card">
+              <strong>100%</strong>
+              <span data-bn="সিকিউরিটি-ফার্স্ট কোড" data-en="Security-First Code">সিকিউরিটি-ফার্স্ট কোড</span>
+            </div>
+            <div class="stat-card">
+              <strong>24/7</strong>
+              <span data-bn="ক্লাউড ও API রেডি" data-en="Cloud & API Ready">ক্লাউড ও API রেডি</span>
+            </div>
           </div>
         </div>
 
-        <form class="form-box" id="contactForm" novalidate>
-          <!-- Honeypot anti-spam field -->
-          <input type="text" id="website_hp" name="website" class="hp-field" tabindex="-1" autocomplete="off">
+        <aside class="hero-panel">
+          <div class="panel-top">
+            <span data-bn="দ্রুত অ্যাপ পেজে যান" data-en="Quick App Directory">দ্রুত অ্যাপ পেজে যান</span>
+            <span class="live-dot" data-bn="সক্রিয়" data-en="Active">সক্রিয়</span>
+          </div>
+          <div class="stack-list">
+            <a href="#/app/love-byte" class="stack-row">
+              <div>
+                <div class="title">Love Byte</div>
+                <div class="desc" data-bn="Google Play-তে প্রকাশিত অ্যাপ" data-en="Live on Google Play">Google Play-তে প্রকাশিত অ্যাপ</div>
+              </div>
+              <span class="badge badge-live" data-bn="দেখুন →" data-en="Open →">দেখুন →</span>
+            </a>
+            <a href="#/app/islamic-byte" class="stack-row">
+              <div>
+                <div class="title">Islamic Byte</div>
+                <div class="desc" data-bn="ইসলামিক সহায়ক মোবাইল অ্যাপ" data-en="Islamic Companion App">ইসলামিক সহায়ক মোবাইল অ্যাপ</div>
+              </div>
+              <span class="badge badge-live" data-bn="দেখুন →" data-en="Open →">দেখুন →</span>
+            </a>
+            <a href="#/app/pocket-paradox" class="stack-row">
+              <div>
+                <div class="title">Pocket Paradox</div>
+                <div class="desc" data-bn="মাল্টিপ্লেয়ার স্ট্র্যাটেজি গেম" data-en="Multiplayer Strategy Game">মাল্টিপ্লেয়ার স্ট্র্যাটেজি গেম</div>
+              </div>
+              <span class="badge badge-dev" data-bn="কোডিং" data-en="In Dev">কোডিং</span>
+            </a>
+            <a href="#/app/swachha-bangla" class="stack-row">
+              <div>
+                <div class="title">Swachha Bangla (স্বচ্ছ বাংলা)</div>
+                <div class="desc" data-bn="সিভিক ট্রান্সপারেন্সি প্ল্যাটফর্ম" data-en="Civic Transparency Platform">সিভিক ট্রান্সপারেন্সি প্ল্যাটফর্ম</div>
+              </div>
+              <span class="badge badge-design" data-bn="ব্লুপ্রিন্ট" data-en="Blueprint">ব্লুপ্রিন্ট</span>
+            </a>
+          </div>
+        </aside>
+      </section>
 
-          <div class="field">
-            <label for="cName" data-bn="আপনার নাম" data-en="Your Name">আপনার নাম</label>
-            <input type="text" id="cName" required minlength="2" maxlength="80" placeholder="যেমন: মোঃ রাফি">
+      <!-- Apps & Projects -->
+      <section class="alt" id="apps">
+        <div class="container">
+          <div class="sec-head">
+            <span class="kicker" data-bn="পোর্টফোলিও" data-en="Portfolio">পোর্টফোলিও</span>
+            <h2 data-bn="আমাদের অ্যাপস, গেমস ও উদ্যোগসমূহ" data-en="Our Apps, Games & Initiatives">আমাদের অ্যাপস, গেমস ও উদ্যোগসমূহ</h2>
+            <p data-bn="প্রতিটি অ্যাপের ‘বিস্তারিত পেজ দেখুন’ বাটনে ক্লিক করলে আলাদা পেজে অ্যাপের লোগো, ফিচার, প্রযুক্তি ও ডাউনলোড/লিংকসহ সম্পূর্ণ তথ্য দেখতে পাবেন।"
+               data-en="Click ‘Open Detail Page’ on any card to visit a dedicated page with its logo, full feature list, architecture, and links.">
+              প্রতিটি অ্যাপের ‘বিস্তারিত পেজ দেখুন’ বাটনে ক্লিক করলে আলাদা পেজে অ্যাপের লোগো, ফিচার, প্রযুক্তি ও ডাউনলোড/লিংকসহ সম্পূর্ণ তথ্য দেখতে পাবেন।
+            </p>
           </div>
-          <div class="field">
-            <label for="cEmail" data-bn="ইমেইল ঠিকানা" data-en="Email Address">ইমেইল ঠিকানা</label>
-            <input type="email" id="cEmail" required placeholder="name@example.com">
+
+          <div class="filters" id="filterBar">
+            <button class="filter-btn active" data-filter="all" data-bn="সবগুলো" data-en="All">সবগুলো</button>
+            <button class="filter-btn" data-filter="published" data-bn="প্রকাশিত" data-en="Published">প্রকাশিত</button>
+            <button class="filter-btn" data-filter="development" data-bn="চলমান প্রজেক্ট" data-en="In Progress">চলমান প্রজেক্ট</button>
+            <button class="filter-btn" data-filter="education" data-bn="শিক্ষা" data-en="Education">শিক্ষা</button>
           </div>
-          <div class="field">
-            <label for="cTopic" data-bn="বিষয়" data-en="Topic">বিষয়</label>
-            <select id="cTopic">
-              <option value="app" data-bn="মোবাইল অ্যাপ / গেম" data-en="Mobile App / Game">মোবাইল অ্যাপ / গেম</option>
-              <option value="academy" data-bn="Success Byte Academy (HSC ICT)" data-en="Success Byte Academy (HSC ICT)">Success Byte Academy (HSC ICT)</option>
-              <option value="collab" data-bn="ব্যবসায়িক সহযোগিতা" data-en="Business Collaboration">ব্যবসায়িক সহযোগিতা</option>
-            </select>
+
+          <div class="grid-3" id="projectsGrid"></div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section id="services">
+        <div class="container">
+          <div class="sec-head">
+            <span class="kicker" data-bn="সেবাসমূহ" data-en="Services">সেবাসমূহ</span>
+            <h2 data-bn="আমরা যে প্রযুক্তিসেবা দিয়ে থাকি" data-en="Services at Zenith Byte FH">আমরা যে প্রযুক্তিসেবা দিয়ে থাকি</h2>
+            <p data-bn="যেকোনো সেবার বাটনে ক্লিক করে আলাদা পেজে কাজের ধাপ, প্রযুক্তি ও বিস্তারিত জেনে নিন।"
+               data-en="Click any service button to open its dedicated detail page with workflow, deliverables, and tech stack.">
+              যেকোনো সেবার বাটনে ক্লিক করে আলাদা পেজে কাজের ধাপ, প্রযুক্তি ও বিস্তারিত জেনে নিন।
+            </p>
           </div>
-          <div class="field">
-            <label for="cMsg" data-bn="বার্তা" data-en="Message">বার্তা</label>
-            <textarea id="cMsg" rows="4" required minlength="10" maxlength="1000" placeholder="আপনার বার্তা লিখুন..."></textarea>
+          <div class="grid-2" id="servicesGrid"></div>
+        </div>
+      </section>
+
+      <!-- Security -->
+      <section class="alt" id="security">
+        <div class="container">
+          <div class="sec-head">
+            <span class="kicker" data-bn="নিরাপত্তা ও মান" data-en="Security & Standards">নিরাপত্তা ও মান</span>
+            <h2 data-bn="কেন Zenith Byte FH-এর আর্কিটেকচার নিরাপদ?" data-en="Engineered with Security-First Architecture">কেন Zenith Byte FH-এর আর্কিটেকচার নিরাপদ?</h2>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;" data-bn="নিরাপদে বার্তা পাঠান" data-en="Send Secure Message">নিরাপদে বার্তা পাঠান</button>
-          <div class="form-status" id="formStatus"></div>
-        </form>
-      </div>
-    </section>
+
+          <div class="grid-3">
+            <div class="card sec-feature">
+              <div class="sec-num">01</div>
+              <div>
+                <h3>Security Headers</h3>
+                <p data-bn="CSP, X-Frame-Options (DENY), HSTS ও nosniff হেডার XSS এবং ক্লিকজ্যাকিং প্রতিরোধ করে।"
+                   data-en="CSP, X-Frame-Options: DENY, HSTS, and nosniff headers block XSS and clickjacking attacks.">
+                  CSP, X-Frame-Options (DENY), HSTS ও nosniff হেডার XSS এবং ক্লিকজ্যাকিং প্রতিরোধ করে।
+                </p>
+              </div>
+            </div>
+            <div class="card sec-feature">
+              <div class="sec-num">02</div>
+              <div>
+                <h3>Zero SQL Injection</h3>
+                <p data-bn="সকল ডেটাবেজ কুয়েরি Parameterized SQLite/PostgreSQL দিয়ে চালানো হয়।"
+                   data-en="All database operations strictly use parameterized queries—never raw string concatenation.">
+                  সকল ডেটাবেজ কুয়েরি Parameterized SQLite/PostgreSQL দিয়ে চালানো হয়।
+                </p>
+              </div>
+            </div>
+            <div class="card sec-feature">
+              <div class="sec-num">03</div>
+              <div>
+                <h3>Rate Limiting &amp; Honeypot</h3>
+                <p data-bn="অতিরিক্ত রিকোয়েস্ট আটকাতে Rate Limiter এবং বট স্প্যাম ধরতে লুকানো Honeypot ফিল্ড।"
+                   data-en="Built-in IP rate limiting stops abuse bursts, while a hidden honeypot traps spam bots.">
+                  অতিরিক্ত রিকোয়েস্ট আটকাতে Rate Limiter এবং বট স্প্যাম ধরতে লুকানো Honeypot ফিল্ড।
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Founder -->
+      <section id="about">
+        <div class="container">
+          <div class="founder-card">
+            <div class="avatar" data-logo="images/founder.jpg" data-fallback="AH">AH</div>
+            <div>
+              <span class="kicker" style="color:var(--accent);font-size:0.78rem;font-weight:700;letter-spacing:0.12em;" data-bn="প্রতিষ্ঠাতা ও প্রধান ডেভেলপার" data-en="FOUNDER &amp; LEAD DEVELOPER">প্রতিষ্ঠাতা ও প্রধান ডেভেলপার</span>
+              <h2 style="margin:6px 0 8px;" data-bn="মোঃ আবদুল হাদী (Md. Abdul Hadie)" data-en="Md. Abdul Hadie">মোঃ আবদুল হাদী (Md. Abdul Hadie)</h2>
+              <p style="color:#cbd5e1;font-size:0.95rem;"
+                 data-bn="বরগুনা সদর, বাংলাদেশ থেকে পরিচালিত Zenith Byte FH-এর প্রতিষ্ঠাতা, মোবাইল অ্যাপ ডেভেলপার এবং বিজ্ঞান ও HSC ICT শিক্ষক। লক্ষ্য হলো বাংলাভাষী মানুষ ও শিক্ষার্থীদের জন্য সহজ, নিরাপদ ও কার্যকর ডিজিটাল পণ্য তৈরি করা।"
+                 data-en="Founder and mobile app developer of Zenith Byte FH in Barguna Sadar, Bangladesh, alongside teaching Science and HSC ICT. Focused on practical, secure, Bengali-first software and educational tools.">
+                বরগুনা সদর, বাংলাদেশ থেকে পরিচালিত Zenith Byte FH-এর প্রতিষ্ঠাতা, মোবাইল অ্যাপ ডেভেলপার এবং বিজ্ঞান ও HSC ICT শিক্ষক। লক্ষ্য হলো বাংলাভাষী মানুষ ও শিক্ষার্থীদের জন্য সহজ, নিরাপদ ও কার্যকর ডিজিটাল পণ্য তৈরি করা।
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="alt" id="contact">
+        <div class="container contact-grid">
+          <div>
+            <span class="kicker" style="color:var(--accent);font-size:0.8rem;font-weight:700;letter-spacing:0.12em;" data-bn="যোগাযোগ" data-en="CONTACT">যোগাযোগ</span>
+            <h2 style="font-size:2rem;margin:8px 0 12px;" data-bn="আপনার প্রজেক্ট বা মতামত আমাদের জানান" data-en="Let’s Build Something Impactful Together">আপনার প্রজেক্ট বা মতামত আমাদের জানান</h2>
+            <p style="color:var(--muted);margin-bottom:20px;"
+               data-bn="নতুন অ্যাপ আইডিয়া, সহযোগিতা, কিংবা Success Byte Academy সম্পর্কে জানতে নিচের ফর্মটি পূরণ করুন।"
+               data-en="Reach out for app collaborations, inquiries, or Success Byte Academy details.">
+              নতুন অ্যাপ আইডিয়া, সহযোগিতা, কিংবা Success Byte Academy সম্পর্কে জানতে নিচের ফর্মটি পূরণ করুন।
+            </p>
+            <div class="card" style="padding:18px;">
+              <p style="color:#cbd5e1;font-size:0.9rem;">
+                📍 <strong data-bn="ঠিকানা:" data-en="Location:">ঠিকানা:</strong> <span data-bn="বরগুনা সদর, বাংলাদেশ" data-en="Barguna Sadar, Bangladesh">বরগুনা সদর, বাংলাদেশ</span><br>
+                🌐 <strong data-bn="শিক্ষা ল্যাব:" data-en="HTML Lab:">শিক্ষা ল্যাব:</strong> <a href="https://success-byte-academy.github.io/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-2);">success-byte-academy.github.io</a>
+              </p>
+            </div>
+          </div>
+
+          <form class="form-box" id="contactForm" novalidate>
+            <input type="text" id="website_hp" name="website" class="hp-field" tabindex="-1" autocomplete="off">
+            <div class="field">
+              <label for="cName" data-bn="আপনার নাম" data-en="Your Name">আপনার নাম</label>
+              <input type="text" id="cName" required minlength="2" maxlength="80" placeholder="যেমন: মোঃ রাফি">
+            </div>
+            <div class="field">
+              <label for="cEmail" data-bn="ইমেইল ঠিকানা" data-en="Email Address">ইমেইল ঠিকানা</label>
+              <input type="email" id="cEmail" required placeholder="name@example.com">
+            </div>
+            <div class="field">
+              <label for="cTopic" data-bn="বিষয়" data-en="Topic">বিষয়</label>
+              <select id="cTopic">
+                <option value="app" data-bn="মোবাইল অ্যাপ / গেম" data-en="Mobile App / Game">মোবাইল অ্যাপ / গেম</option>
+                <option value="web" data-bn="নিরাপদ ওয়েবসাইট / API" data-en="Secure Website / API">নিরাপদ ওয়েবসাইট / API</option>
+                <option value="academy" data-bn="Success Byte Academy (HSC ICT)" data-en="Success Byte Academy (HSC ICT)">Success Byte Academy (HSC ICT)</option>
+                <option value="collab" data-bn="ব্যবসায়িক সহযোগিতা" data-en="Business Collaboration">ব্যবসায়িক সহযোগিতা</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cMsg" data-bn="বার্তা" data-en="Message">বার্তা</label>
+              <textarea id="cMsg" rows="4" required minlength="10" maxlength="1000" placeholder="আপনার বার্তা লিখুন..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;" data-bn="নিরাপদে বার্তা পাঠান" data-en="Send Secure Message">নিরাপদে বার্তা পাঠান</button>
+            <div class="form-status" id="formStatus"></div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= DEDICATED APP DETAIL PAGE ================= -->
+    <div id="appDetailView" class="view">
+      <div class="container detail-page" id="appDetailContent"></div>
+    </div>
+
+    <!-- ================= DEDICATED SERVICE DETAIL PAGE ================= -->
+    <div id="serviceDetailView" class="view">
+      <div class="container detail-page" id="serviceDetailContent"></div>
+    </div>
   </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <img id="lightboxImg" src="" alt="Screenshot preview">
+  </div>
 
   <footer>
     <div class="container footer-inner">
@@ -944,170 +1212,806 @@
     </div>
   </footer>
 
-  <!-- Project Detail Modal -->
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal" role="dialog" aria-modal="true">
-      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
-      <div id="modalBadge" style="margin-bottom:10px;"></div>
-      <h3 id="modalTitle"></h3>
-      <p id="modalDesc" style="color:var(--muted);font-size:0.94rem;"></p>
-      <ul id="modalFeatures"></ul>
-      <div class="tags" id="modalTags"></div>
-      <div id="modalLinkWrap" style="margin-top:18px;"></div>
-    </div>
-  </div>
-
   <script>
-    const PROJECTS = [
+    // ======= DATA: Apps (images/ ফোল্ডারে একই নামে লোগো রাখলেই অটোমেটিক দেখাবে) =======
+    const APPS = [
       {
         id: "love-byte",
+        logo: "images/love-byte.png",
         icon: "❤️",
         category: "published",
-        status: { bn: "প্রকাশিত (Play Store)", en: "Published (Play Store)", cls: "badge-live" },
+        status: { bn: "প্রকাশিত (Google Play)", en: "Published (Google Play)", cls: "badge-live" },
         title: { bn: "Love Byte", en: "Love Byte" },
+        platform: { bn: "Android (Play Store)", en: "Android (Play Store)" },
+        release: { bn: "অক্টোবর ২০২৬", en: "Oct 2026" },
+        audience: { bn: "সকল ব্যবহারকারী", en: "General Users" },
         short: {
-          bn: "Google Play-তে প্রকাশিত (অক্টোবর ২০২৬) Zenith Byte FH-এর জনপ্রিয় মোবাইল অ্যাপ।",
-          en: "Published on Google Play (Oct 2026) — a flagship consumer mobile app from Zenith Byte FH."
+          bn: "Google Play-তে প্রকাশিত Zenith Byte FH-এর জনপ্রিয় ও হালকা ওজনের মোবাইল অ্যাপ।",
+          en: "Flagship consumer mobile app from Zenith Byte FH, published live on Google Play."
+        },
+        overview: {
+          bn: "Love Byte অ্যাপটি সহজ, দ্রুত এবং উপভোগ্য ব্যবহারকারীর অভিজ্ঞতার কথা মাথায় রেখে Flutter প্রযুক্তিতে তৈরি করা হয়েছে। এটি কম র‍্যাম ও কম ইন্টারনেট স্পিডেও মসৃণভাবে চলে এবং বাংলাভাষী ব্যবহারকারীদের জন্য অত্যন্ত সহজ নেভিগেশন প্রদান করে।",
+          en: "Love Byte is built with Flutter for a smooth, responsive, and lightweight Android experience. Designed to run effortlessly on low-to-mid-range smartphones with intuitive Bengali-friendly navigation."
         },
         features: {
-          bn: ["Google Play Store-এ লাইভ", "স্মুথ ও লাইটওয়েট পারফরম্যান্স", "ব্যবহারবান্ধব ও আধুনিক UI"],
-          en: ["Live on Google Play Store", "Smooth, lightweight performance", "Clean, user-friendly mobile UI"]
+          bn: [
+            "Google Play Store-এ প্রকাশিত ও যাচাইকৃত অ্যাপ",
+            "আধুনিক, ক্লিন ও দ্রুত লোডিং মোবাইল ইন্টারফেস",
+            "কম স্টোরেজ ও কম ডেটা খরচে নিরবচ্ছিন্ন ব্যবহার",
+            "সকল আকারের Android স্ক্রিনে রেস্পন্সিভ ডিজাইন",
+            "নন-ইন্ট্রুসিভ ও পরিচ্ছন্ন AdMob ব্যানার ইন্টিগ্রেশন"
+          ],
+          en: [
+            "Live & verified release on Google Play Store",
+            "Clean, fast-loading modern Flutter mobile UI",
+            "Low storage footprint and minimal mobile data usage",
+            "Responsive layout across all Android screen sizes",
+            "Non-intrusive AdMob integration at natural breakpoints"
+          ]
         },
-        tags: ["Flutter", "Android", "Google Play", "AdMob"]
+        highlights: {
+          bn: [
+            "নিয়মিত আপডেট ও বাগ ফিক্স সাপোর্ট",
+            "ইউজার-ফার্স্ট ও নিরাপদ প্রাইভেসি কাঠামো",
+            "Zenith Byte FH-এর প্রথম সফল প্রকাশিত অ্যাপ"
+          ],
+          en: [
+            "Ongoing updates and performance improvements",
+            "User-first, privacy-conscious mobile design",
+            "First flagship Play Store launch by Zenith Byte FH"
+          ]
+        },
+        tags: ["Flutter", "Dart", "Android", "Google Play", "AdMob"],
+        ctaText: { bn: "Love Byte সম্পর্কে যোগাযোগ করুন", en: "Inquire About Love Byte" },
+        playStoreUrl: "https://play.google.com/store/apps/developer?id=Zenith+Byte+FH",
+        screenshots: [
+          { src: "images/love-byte-1.jpg", label: { bn: "হোম স্ক্রিন", en: "Home Screen" } },
+          { src: "images/love-byte-2.jpg", label: { bn: "ফিচার ভিউ", en: "Feature View" } },
+          { src: "images/love-byte-3.jpg", label: { bn: "বিস্তারিত পেজ", en: "Details View" } }
+        ],
+        externalLink: null
       },
       {
         id: "islamic-byte",
+        logo: "images/islamic-byte.png",
         icon: "🌙",
         category: "published",
-        status: { bn: "প্রকাশিত (Play Store)", en: "Published (Play Store)", cls: "badge-live" },
+        status: { bn: "প্রকাশিত (Google Play)", en: "Published (Google Play)", cls: "badge-live" },
         title: { bn: "Islamic Byte", en: "Islamic Byte" },
+        platform: { bn: "Android (Play Store)", en: "Android (Play Store)" },
+        release: { bn: "নভেম্বর ২০২৬", en: "Nov 2026" },
+        audience: { bn: "বাংলা ও বিশ্বব্যাপী", en: "Bengali & Global" },
         short: {
-          bn: "Google Play-তে প্রকাশিত (নভেম্বর ২০২৬) ইসলামিক তথ্য ও দৈনন্দিন সহায়ক মোবাইল অ্যাপ।",
-          en: "Published on Google Play (Nov 2026) — an everyday Islamic companion and utility app."
+          bn: "ইসলামিক তথ্য, দৈনন্দিন আমল ও সহায়ক ফিচারের জন্য নির্মিত শান্ত ও পরিচ্ছন্ন মোবাইল অ্যাপ।",
+          en: "A calm, everyday Islamic companion app published on Google Play in November 2026."
+        },
+        overview: {
+          bn: "Islamic Byte অ্যাপটি দৈনন্দিন ইসলামিক জ্ঞান ও প্রয়োজনীয় তথ্যকে সবার হাতের মুঠোয় পৌঁছে দিতে তৈরি করা হয়েছে। সহজ বাংলা বিন্যাস এবং পরিষ্কার পড়ার অভিজ্ঞতা এই অ্যাপটির মূল শক্তি।",
+          en: "Islamic Byte brings everyday Islamic knowledge and helpful utilities into a clean, distraction-free mobile experience tailored for Bengali readers."
         },
         features: {
-          bn: ["Google Play Store-এ লাইভ", "বাংলা ও সহজ নেভিগেশন", "দ্রুত লোডিং ও কম ডেটা ব্যবহার"],
-          en: ["Live on Google Play Store", "Simple Bengali-first navigation", "Fast loading with minimal data usage"]
+          bn: [
+            "Google Play Store-এ লাইভ প্রকাশিত (নভেম্বর ২০২৬)",
+            "চোখের জন্য আরামদায়ক ও শান্ত কালার থিম",
+            "বাংলাভাষী ব্যবহারকারীদের জন্য সহজ মেনু ও নেভিগেশন",
+            "দ্রুত লোডিং এবং নির্ভরযোগ্য অফলাইন/কম ডেটা সাপোর্ট",
+            "সকল Android ফোনে ঝামেলামুক্ত পারফরম্যান্স"
+          ],
+          en: [
+            "Published live on Google Play Store (Nov 2026)",
+            "Calm, eye-friendly typography and color hierarchy",
+            "Simple Bengali-first navigation and categories",
+            "Fast loading with reliable low-data performance",
+            "Smooth operation across budget and flagship Android devices"
+          ]
         },
-        tags: ["Flutter", "Android", "Google Play", "Bengali"]
+        highlights: {
+          bn: [
+            "অপ্রয়োজনীয় পপ-আপ মুক্ত পরিচ্ছন্ন পড়ার পরিবেশ",
+            "নিয়মিত কন্টেন্ট ও ফিচার সম্প্রসারণের পরিকল্পনা",
+            "Zenith Byte FH-এর ২য় প্রকাশিত Play Store অ্যাপ"
+          ],
+          en: [
+            "Clean reading experience without intrusive pop-ups",
+            "Roadmap for expanded content and daily utilities",
+            "Second published Play Store release by Zenith Byte FH"
+          ]
+        },
+        tags: ["Flutter", "Dart", "Android", "Google Play", "Bengali"],
+        ctaText: { bn: "Islamic Byte সম্পর্কে জানুন", en: "Inquire About Islamic Byte" },
+        playStoreUrl: "https://play.google.com/store/apps/developer?id=Zenith+Byte+FH",
+        screenshots: [
+          { src: "images/islamic-byte-1.jpg", label: { bn: "হোম স্ক্রিন", en: "Home Screen" } },
+          { src: "images/islamic-byte-2.jpg", label: { bn: "ইসলামিক কনটেন্ট", en: "Islamic Content" } },
+          { src: "images/islamic-byte-3.jpg", label: { bn: "দৈনন্দিন আমল", en: "Daily Utilities" } }
+        ],
+        externalLink: null
       },
       {
         id: "pocket-paradox",
+        logo: "images/pocket-paradox.png",
         icon: "♟️",
         category: "development",
         status: { bn: "কোডিং চলমান", en: "In Development", cls: "badge-dev" },
         title: { bn: "Pocket Paradox (পকেট প্যারাডক্স)", en: "Pocket Paradox" },
+        platform: { bn: "Android / Multiplayer", en: "Android / Multiplayer" },
+        release: { bn: "উন্নয়নাধীন", en: "Active Dev" },
+        audience: { bn: "স্ট্র্যাটেজি গেমার", en: "Strategy Gamers" },
         short: {
-          bn: "মাল্টিপ্লেয়ার পলিটিক্যাল ও স্পাই স্ট্র্যাটেজি গেম—ডিপ্লোম্যাসি, অস্ত্র চুক্তি এবং Exile ও Comeback মোডসহ।",
-          en: "Multiplayer political & espionage strategy game with live diplomacy, GPI ranking, and Exile & Comeback Mode."
+          bn: "মাল্টিপ্লেয়ার পলিটিক্যাল ও স্পাই স্ট্র্যাটেজি গেম—ডিপ্লোম্যাসি, GPI র‍্যাংকিং ও Exile মোডসহ।",
+          en: "Multiplayer political & espionage strategy game with diplomacy, GPI ranking, and Exile Mode."
+        },
+        overview: {
+          bn: "Pocket Paradox হলো একটি গভীর রিয়েল-টাইম কৌশলগত গেম যেখানে খেলোয়াড়রা কূটনীতি, গোয়েন্দাগিরি, অস্ত্র চুক্তি ও অর্থনীতির ভারসাম্য রক্ষা করে বিশ্ব র‍্যাংকিংয়ে (GPI) শীর্ষে ওঠার লড়াই করে। জনসমর্থন বা অর্থনীতি ১০%-এর নিচে নামলে শুরু হয় উত্তেজনাপূর্ণ Exile & Comeback Mode!",
+          en: "Pocket Paradox is a real-time political and espionage strategy game balancing diplomacy, arms deals, and economics toward the Global Power Index (GPI). Dropping to 10% support triggers Exile & Comeback Mode, where players lobby to reclaim power at 60%."
         },
         features: {
-          bn: ["রিয়েল-টাইম ডিপ্লোম্যাসি ও GPI র‍্যাংকিং", "১০% জনসমর্থনে Exile ও ৬০%-এ ক্ষমতায় প্রত্যাবর্তন", "Flutter ৫-ট্যাব ওয়ার রুম আর্কিটেকচার"],
-          en: ["Real-time diplomacy & Global Power Index", "Exile & Comeback mechanic at 10% / 60% support", "5-tab Flutter war-room shell architecture"]
+          bn: [
+            "৫-ট্যাব Flutter ওয়ার-রুম ইন্টারফেস (কাজ সম্পন্ন)",
+            "রিয়েল-টাইম ডিপ্লোম্যাসি, অস্ত্র চুক্তি ও দৈনিক টাস্ক",
+            "Global Power Index (GPI) প্রতিযোগিতামূলক র‍্যাংকিং",
+            "১০% সমর্থনে Exile এবং ৬০%-এ ক্ষমতায় প্রত্যাবর্তন মোড",
+            "ভয়েস-টু-স্ট্র্যাটেজি কমান্ড ও ১৫-সেকেন্ড রিক্যাপ রিল পরিকল্পনা"
+          ],
+          en: [
+            "5-tab Flutter war-room shell implemented",
+            "Real-time diplomacy, arms deals, and daily tasks",
+            "Global Power Index (GPI) competitive leaderboard",
+            "Exile & Comeback Mode (10% fall / 60% return)",
+            "Planned voice-to-strategy commands and recap reels"
+          ]
         },
-        tags: ["Flutter", "Multiplayer", "Strategy", "Firebase"]
+        highlights: {
+          bn: [
+            "ধাপ ১: Flutter ফ্রন্টএন্ড (FlutLab) চলমান",
+            "ধাপ ২: রিয়েল-টাইম ব্যাকএন্ড (Firebase/Supabase) যুক্ত হবে",
+            "ন্যায্য AdMob প্লেসমেন্ট (লাইভ ক্রাইসিসে কোনো বিজ্ঞাপন নয়)"
+          ],
+          en: [
+            "Phase 1: Flutter frontend active on FlutLab",
+            "Phase 2: Real-time backend (Firebase/Supabase)",
+            "Fair AdMob breaks (never during live crises or chat)"
+          ]
+        },
+        tags: ["Flutter", "Multiplayer", "Strategy", "Firebase", "Game Design"],
+        ctaText: { bn: "গেম ডেভেলপমেন্ট আপডেট চান?", en: "Follow Game Development" },
+        externalLink: null
       },
       {
         id: "guti-royality",
+        logo: "images/guti-royality.png",
         icon: "🎲",
         category: "development",
         status: { bn: "ব্লুপ্রিন্ট প্রস্তুত", en: "Blueprint Ready", cls: "badge-design" },
         title: { bn: "Guti Royality (4-in-1)", en: "Guti Royality (4-in-1)" },
+        platform: { bn: "Android (100% Offline)", en: "Android (100% Offline)" },
+        release: { bn: "ডিজাইন সম্পন্ন", en: "Blueprint Done" },
+        audience: { bn: "সকল বয়সী", en: "All Ages" },
         short: {
-          bn: "১৬ গুটি, ১২ গুটি, বাঘ-ছাগল ও ৬ গুটি—১০০% অফলাইন এবং ৩ স্তরের AI সহ ক্লাসিক বোর্ড গেম অ্যাপ।",
-          en: "Four traditional games (16 Guti, 12 Guti, Bagh-Chal, 6 Guti) with 100% offline play and 3-tier AI."
+          bn: "১৬ গুটি, ১২ গুটি, বাঘ-ছাগল ও ৬ গুটি—১০০% অফলাইন এবং ৩ স্তরের AI সহ ক্লাসিক বোর্ড গেম।",
+          en: "Four classic board games (16 Guti, 12 Guti, Bagh-Chal, 6 Guti) with 100% offline play & AI."
+        },
+        overview: {
+          bn: "বাংলাদেশের ঐতিহ্যবাহী ৪টি জনপ্রিয় বোর্ড গেমকে একটি আধুনিক, দ্রুতগতির ও সম্পূর্ণ অফলাইন মোবাইল অ্যাপে একত্রিত করার উদ্যোগ হলো Guti Royality। ইন্টারনেট ছাড়াই বন্ধুদের সাথে বা ৩ স্তরের স্মার্ট AI-এর বিরুদ্ধে খেলা যাবে।",
+          en: "Guti Royality unites four beloved traditional board games into a single offline Flutter app with modular game rules, Pass & Play multiplayer, and three AI difficulty tiers."
         },
         features: {
-          bn: ["১০০% অফলাইন ও ২-প্লেয়ার পাস-অ্যান্ড-প্লে", "সহজ, মধ্যম ও কঠিন AI মোড", "বাংলা ও ইংরেজি তাৎক্ষণিক ভাষা পরিবর্তন"],
-          en: ["100% offline + 2-player Pass & Play", "Easy, Medium & Hard AI tiers", "Instant Bengali / English toggle"]
+          bn: [
+            "এক অ্যাপে ৪টি গেম: ১৬ গুটি, ১২ গুটি, বাঘ-ছাগল ও ৬ গুটি",
+            "১০০% অফলাইন — ইন্টারনেট ছাড়াই খেলার সুবিধা",
+            "২-প্লেয়ার Pass & Play এবং ৩ স্তরের AI (Easy / Medium / Hard)",
+            "তাৎক্ষণিক বাংলা ও ইংরেজি ভাষা পরিবর্তনের সুবিধা",
+            "মডুলার ও হালকা ওজনের Flutter গেম ইঞ্জিন"
+          ],
+          en: [
+            "4-in-1: 16 Guti, 12 Guti, Bagh-Chal, and 6 Guti",
+            "100% offline playability without mobile data",
+            "2-player Pass & Play plus Easy, Medium & Hard AI",
+            "Instant bilingual toggle (Bengali & English)",
+            "Modular shared board-game rules engine in Flutter"
+          ]
         },
-        tags: ["Flutter", "Offline", "Board Game", "Bilingual"]
+        highlights: {
+          bn: [
+            "পূর্ণাঙ্গ ডিজাইন ব্লুপ্রিন্ট PDF প্রস্তুত",
+            "গ্রামীণ ও শহুরে উভয় খেলোয়াড়ের জন্য সহজ UI",
+            "SafeArea-সহ ক্লিন ব্যানার প্লেসমেন্ট"
+          ],
+          en: [
+            "Complete blueprint PDF finalized",
+            "Simple, crisp controls for all age groups",
+            "SafeArea-compliant AdMob banner integration"
+          ]
+        },
+        tags: ["Flutter", "Offline", "Board Game", "AI", "Bilingual"],
+        ctaText: { bn: "প্রজেক্ট নিয়ে যোগাযোগ করুন", en: "Ask About Guti Royality" },
+        externalLink: null
       },
       {
         id: "swachha-bangla",
+        logo: "images/swachha-bangla.png",
         icon: "🛡️",
         category: "development",
         status: { bn: "ব্লুপ্রিন্ট সম্পন্ন", en: "Blueprint Complete", cls: "badge-design" },
         title: { bn: "Swachha Bangla (স্বচ্ছ বাংলা)", en: "Swachha Bangla" },
+        platform: { bn: "Android / Civic Tech", en: "Android / Civic Tech" },
+        release: { bn: "ব্লুপ্রিন্ট (১১ পৃষ্ঠা)", en: "11-Page Blueprint" },
+        audience: { bn: "বাংলাদেশের নাগরিক", en: "Citizens of BD" },
         short: {
-          bn: "নাগরিক স্বচ্ছতা ও সরকারি সেবার ফি/সময় তুলনার আধুনিক প্ল্যাটফর্ম—Privacy-by-Design আর্কিটেকচারসহ।",
-          en: "Civic transparency & public-service fee/timeline comparison app built with Privacy-by-Design."
+          bn: "নাগরিক স্বচ্ছতা ও সরকারি সেবার ফি/সময় তুলনার নিরাপদ প্ল্যাটফর্ম—Privacy-by-Design ভিত্তিক।",
+          en: "Civic transparency & public-service fee/timeline platform built with Privacy-by-Design."
+        },
+        overview: {
+          bn: "স্বচ্ছ বাংলা একটি আধুনিক সিভিক টেক প্ল্যাটফর্ম যেখানে নাগরিকরা সরকারি সেবার অফিসিয়াল ফি ও সময়সীমা জানতে পারবেন, জেলা-ভিত্তিক সূচক দেখবেন এবং সম্পূর্ণ বেনামী ও নিরাপদ উপায়ে অভিজ্ঞতা শেয়ার করতে পারবেন।",
+          en: "Swachha Bangla empowers citizens with official public-service fee/timeline directories, district-level transparency visualizations, and privacy-first anonymous reporting tools."
         },
         features: {
-          bn: ["বেনামী ট্র্যাকিং কোড ও RTI PDF জেনারেটর", "ফটো ব্লার, মেটাডেটা ক্লিনিং ও ভয়েস পিচ মাস্কিং", "Firebase Firestore ও Cloudflare R2 স্টোরেজ"],
-          en: ["Anonymous tracking codes & RTI PDF generator", "Photo blur, metadata cleaning & pitch-masked voice", "Firebase Firestore & Cloudflare R2 backend"]
+          bn: [
+            "সরকারি সেবার অফিসিয়াল ফি ও সময়সীমা ডিরেক্টরি",
+            "জেলা-ভিত্তিক স্বচ্ছতা সূচক ও ওপেন ডেটা (PDF/CSV)",
+            "বেনামী ট্র্যাকিং কোড ও RTI PDF ফর্ম জেনারেটর",
+            "ফটো ব্লার, মেটাডেটা ক্লিনিং ও ভয়েস পিচ মাস্কিং",
+            "অফলাইন এনক্রিপ্টেড ড্রাফট কিউ ও PIN অ্যাপ লক"
+          ],
+          en: [
+            "Official public-service fee and timeline directories",
+            "District-level index charts and PDF/CSV open data",
+            "Anonymous tracking codes & RTI PDF form generator",
+            "Built-in photo blur, metadata cleaning & voice masking",
+            "Offline encrypted draft queue and PIN app lock"
+          ]
         },
-        tags: ["Firebase", "Cloudflare R2", "Privacy", "Civic Tech"]
+        highlights: {
+          bn: [
+            "Firebase Firestore ডেটাবেজ ও Cloudflare R2 স্টোরেজ",
+            "কঠোর No-PII মডারেশন ও নিরাপদ প্রাইভেসি নীতিমালা",
+            "৯টি UI মকআপসহ ১১ পৃষ্ঠার ব্লুপ্রিন্ট প্রস্তুত"
+          ],
+          en: [
+            "Firebase Firestore + Cloudflare R2 architecture",
+            "Strict no-PII moderation & notice-and-takedown flow",
+            "11-page Word blueprint with 9 UI mockups completed"
+          ]
+        },
+        tags: ["Firebase", "Cloudflare R2", "Privacy", "Civic Tech", "Flutter"],
+        ctaText: { bn: "সহযোগিতার জন্য যোগাযোগ করুন", en: "Collaborate on Swachha Bangla" },
+        externalLink: null
       },
       {
         id: "success-byte",
+        logo: "images/success-byte.png",
         icon: "💻",
         category: "education",
         status: { bn: "অনলাইনে লাইভ", en: "Live Online", cls: "badge-live" },
         title: { bn: "Success Byte Academy", en: "Success Byte Academy" },
+        platform: { bn: "Web (GitHub Pages)", en: "Web (GitHub Pages)" },
+        release: { bn: "ডিসেম্বর ২০২৬", en: "Dec 2026" },
+        audience: { bn: "HSC ICT শিক্ষার্থী", en: "HSC ICT Students" },
         short: {
           bn: "HSC ICT শিক্ষার্থীদের জন্য মোবাইল-বান্ধব লাইভ HTML প্র্যাকটিস এডিটর ও স্মার্ট ট্যাগ সাজেশন ল্যাব।",
-          en: "Mobile-friendly live HTML practice lab with smart tag suggestions built for HSC ICT students."
+          en: "Mobile-friendly live HTML practice lab with smart tag suggestions for HSC ICT students."
+        },
+        overview: {
+          bn: "ল্যাপটপ বা কম্পিউটার ছাড়াই শিক্ষার্থীরা যেন শুধু মোবাইল ফোনের ব্রাউজার ব্যবহার করে HSC ICT (অধ্যায় ৪: HTML) হাতে-কলমে শিখতে পারে, সেজন্য তৈরি করা হয়েছে Success Byte Academy লাইভ ল্যাব।",
+          en: "Success Byte Academy lets HSC ICT students practice Chapter 4 HTML directly from their smartphone browser—with zero setup, instant live preview, and smart tag hints."
         },
         features: {
-          bn: ["GitHub Pages-এ ১০০% ফ্রিতে হোস্ট করা", "স্মার্ট অ্যাট্রিবিউট সাজেশন ও মাল্টি-ট্যাব প্রিভিউ", "বোর্ড পরীক্ষার HTML লেসন ও প্র্যাকটিস উদাহরণ"],
-          en: ["Hosted free on GitHub Pages", "Smart attribute suggestions & multi-tab preview", "HSC board-focused HTML lessons & examples"]
+          bn: [
+            "সরাসরি ব্রাউজারে লাইভ HTML এডিটর ও প্রিভিউ",
+            "স্মার্ট ট্যাগ ও অ্যাট্রিবিউট সাজেশন বার",
+            "Auto-Close Tag ও মাল্টি-ট্যাব প্রিভিউ সাপোর্ট",
+            "বোর্ড পরীক্ষার টেবিল, লিস্ট, ফরম্যাটিং ও ফর্ম উদাহরণ",
+            "GitHub Pages-এ ১০০% ফ্রিতে ২৪/৭ চালু"
+          ],
+          en: [
+            "Live HTML editor and instant browser preview",
+            "Smart tag & attribute suggestion bar",
+            "Auto-close tags and multi-tab target preview",
+            "HSC board-exam table, list, formatting & form lessons",
+            "100% free 24/7 hosting on GitHub Pages"
+          ]
         },
-        tags: ["HTML5", "JavaScript", "EdTech", "GitHub Pages"],
-        link: "https://success-byte-academy.github.io/"
+        highlights: {
+          bn: [
+            "কোনো সফটওয়্যার ইনস্টল বা লগইনের প্রয়োজন নেই",
+            "কোড কপি, রিসেট ও রিপোজিটরি ইমেজ সাপোর্ট",
+            "শিক্ষার্থীদের বাস্তব ক্লাসরুম অভিজ্ঞতায় নির্মিত"
+          ],
+          en: [
+            "Zero installation or login required",
+            "One-tap copy, reset, and local image preview",
+            "Built directly from real classroom teaching"
+          ]
+        },
+        tags: ["HTML5", "CSS3", "JavaScript", "EdTech", "GitHub Pages"],
+        ctaText: { bn: "HTML ল্যাব নিয়ে প্রশ্ন করুন", en: "Ask About Success Byte" },
+        externalLink: "https://success-byte-academy.github.io/"
+      }
+    ];
+
+    // ======= DATA: Services (প্রতিটির জন্য আলাদা পূর্ণাঙ্গ পেজ) =======
+    const SERVICES = [
+      {
+        id: "mobile-apps",
+        icon: "📱",
+        title: { bn: "মোবাইল অ্যাপ ডেভেলপমেন্ট (Flutter)", en: "Mobile App Development (Flutter)" },
+        short: {
+          bn: "দ্রুতগতির, বাংলা ও ইংরেজি সাপোর্টেড Android অ্যাপ তৈরি—অফলাইন সাপোর্ট, AdMob ও ক্লাউড ইন্টিগ্রেশনসহ।",
+          en: "Fast, bilingual Android apps built with Flutter & Dart featuring offline support, Firebase sync, and AdMob."
+        },
+        overview: {
+          bn: "ধারণা থেকে শুরু করে Google Play Store-এ প্রকাশ পর্যন্ত সম্পূর্ণ মোবাইল অ্যাপ তৈরি সেবা। প্রতিটি অ্যাপ কম র‍্যাম ও সাধারণ ইন্টারনেটেও দ্রুত কাজ করার মতো করে অপ্টিমাইজ করা হয়।",
+          en: "End-to-end Android app engineering from concept and UI design to Firebase integration, AdMob monetization, and Google Play release."
+        },
+        deliverables: {
+          bn: [
+            "ক্লিন ও আধুনিক Flutter UI/UX ডিজাইন",
+            "বাংলা ও ইংরেজি (Bilingual) ভাষা সাপোর্ট",
+            "Firebase Firestore / Auth ও Cloudflare R2 স্টোরেজ",
+            "অফলাইন ডেটা ক্যাশিং ও স্মুথ পারফরম্যান্স",
+            "নীতিমালা-সম্মত AdMob ব্যানার ও রিওয়ার্ডেড অ্যাড সেটআপ"
+          ],
+          en: [
+            "Clean, responsive Flutter UI/UX architecture",
+            "Full bilingual (Bengali & English) localization",
+            "Firebase Firestore / Auth & Cloudflare R2 storage",
+            "Offline-first caching and low-bandwidth optimization",
+            "Policy-compliant AdMob banner & rewarded ad setup"
+          ]
+        },
+        process: {
+          bn: [
+            { t: "আইডিয়া ও ব্লুপ্রিন্ট", d: "ফিচার তালিকা, ইউজার ফ্লো ও স্ক্রিন মকআপ চূড়ান্ত করা।" },
+            { t: "Flutter ডেভেলপমেন্ট", d: "মডুলার ও নিরাপদ কোডে অ্যাপ ও ব্যাকএন্ড যুক্ত করা।" },
+            { t: "টেস্টিং ও লঞ্চ", d: "বিভিন্ন Android ডিভাইসে টেস্ট করে Play Store-এ প্রকাশ।" }
+          ],
+          en: [
+            { t: "Blueprint & Scope", d: "Define features, user flow, and screen mockups." },
+            { t: "Flutter Build", d: "Clean modular coding with cloud backend integration." },
+            { t: "QA & Play Launch", d: "Device testing and smooth Google Play Store rollout." }
+          ]
+        },
+        tags: ["Flutter", "Dart", "Firebase", "Cloudflare R2", "AdMob"]
+      },
+      {
+        id: "game-design",
+        icon: "🎮",
+        title: { bn: "মোবাইল গেম ডিজাইন ও ইঞ্জিন", en: "Mobile Game Design & Strategy Engines" },
+        short: {
+          bn: "দেশীয় বোর্ড গেম থেকে শুরু করে রিয়েল-টাইম মাল্টিপ্লেয়ার স্ট্র্যাটেজি গেমের সম্পূর্ণ আর্কিটেকচার।",
+          en: "From classic Bangladeshi board games to real-time multiplayer strategy simulations with AI."
+        },
+        overview: {
+          bn: "আকর্ষণীয় গেমপ্লে লুপ, ন্যায্য AI এবং দীর্ঘস্থায়ী রিটেনশন সিস্টেমসহ মোবাইল গেম ডিজাইন ও ডেভেলপমেন্ট। অফলাইন বোর্ড গেম থেকে অনলাইন মাল্টিপ্লেয়ার—উভয় ধরনের গেমেই কাজ করা হয়।",
+          en: "Complete game design blueprints, rule engines, balanced AI opponents, and multiplayer architectures for engaging mobile experiences."
+        },
+        deliverables: {
+          bn: [
+            "সম্পূর্ণ গেম ডিজাইন ডকুমেন্ট (GDD) ও মেকানিক্স ব্যালেন্সিং",
+            "মডুলার রুলস ইঞ্জিন ও ৩ স্তরের AI প্রতিপক্ষ",
+            "পাস-অ্যান্ড-প্লে অফলাইন ও রিয়েল-টাইম মাল্টিপ্লেয়ার আর্কিটেকচার",
+            "ডেইলি টাস্ক, র‍্যাংকিং ও রিওয়ার্ডেড প্রোগ্রেশন সিস্টেম",
+            "ন্যায্য বিজ্ঞাপন প্লেসমেন্ট (গেমপ্লে নষ্ট না করে)"
+          ],
+          en: [
+            "Complete Game Design Document (GDD) & core loop balancing",
+            "Modular rule engines and multi-tier AI logic",
+            "Offline Pass & Play and real-time multiplayer systems",
+            "Daily tasks, leaderboards, and progression mechanics",
+            "Player-friendly ad placement at natural match breaks"
+          ]
+        },
+        process: {
+          bn: [
+            { t: "কোর লুপ ও নিয়ম", d: "গেমের জয়-পরাজয়, AI ও স্কোরিং লজিক নির্ধারণ।" },
+            { t: "প্রোটোটাইপ তৈরি", d: "ইন্টার‍্যাক্টিভ বোর্ড/ওয়ার-রুম UI তৈরি ও টেস্ট।" },
+            { t: "পলিশ ও ব্যালেন্স", d: "অ্যানিমেশন, সাউন্ড ও পারফরম্যান্স অপ্টিমাইজেশন।" }
+          ],
+          en: [
+            { t: "Core Loop Design", d: "Define win rules, economy, and AI strategy." },
+            { t: "Playable Prototype", d: "Build interactive board or war-room UI shell." },
+            { t: "Polish & Balance", d: "Tune responsiveness, feedback, and pacing." }
+          ]
+        },
+        tags: ["Game Blueprint", "Flutter", "AI Logic", "Multiplayer"]
+      },
+      {
+        id: "secure-web",
+        icon: "🔐",
+        title: { bn: "নিরাপদ Python (FastAPI) ব্যাকএন্ড ও ওয়েব", en: "Secure Python (FastAPI) Backends & Web" },
+        short: {
+          bn: "SQL ইনজেকশন ও XSS সুরক্ষা, রেট-লিমিটিং, এবং কঠোর ডেটা ভ্যালিডেশনসহ স্কেলেবল ওয়েব ও API।",
+          en: "Production-ready REST APIs and responsive websites hardened with CSP, validation, and rate limiting."
+        },
+        overview: {
+          bn: "আধুনিক ওয়েবসাইট শুধু সুন্দর হলেই হবে না—নিরাপদও হতে হবে। Zenith Byte FH তৈরি করে দ্রুতগতির রেস্পন্সিভ ওয়েবসাইট এবং এন্টারপ্রাইজ-মানের নিরাপত্তাসম্পন্ন Python FastAPI ব্যাকএন্ড।",
+          en: "Modern websites must be both fast and hardened. We deliver responsive frontends paired with Python FastAPI backends engineered against common OWASP threats."
+        },
+        deliverables: {
+          bn: [
+            "মোবাইল-ফার্স্ট, দ্রুতগতির রেস্পন্সিভ HTML/CSS/JS ওয়েবসাইট",
+            "CSP, HSTS, X-Frame-Options ও nosniff সিকিউরিটি হেডার",
+            "Parameterized SQLite / PostgreSQL (Zero SQL Injection)",
+            "IP ভিত্তিক Rate Limiting এবং Honeypot স্প্যাম সুরক্ষা",
+            "GitHub Pages, Render বা VPS-এ ডিপ্লয়মেন্ট গাইড"
+          ],
+          en: [
+            "Mobile-first, fast-loading responsive web interfaces",
+            "CSP, HSTS, X-Frame-Options & nosniff security headers",
+            "Parameterized SQLite / PostgreSQL queries (Zero SQLi)",
+            "IP rate limiting and honeypot bot protection",
+            "Deployment setup for GitHub Pages, Render, or VPS"
+          ]
+        },
+        process: {
+          bn: [
+            { t: "আর্কিটেকচার পরিকল্পনা", d: "ডেটাবেজ স্কিমা, API ও নিরাপত্তা স্তর নির্ধারণ।" },
+            { t: "ফ্রন্টএন্ড ও API নির্মাণ", d: "রেস্পন্সিভ পেজ ও ভ্যালিডেটেড FastAPI এন্ডপয়েন্ট তৈরি।" },
+            { t: "সিকিউরিটি চেক ও ডিপ্লয়", d: "হেডার, ইনপুট ভ্যালিডেশন ও লাইভ হোস্টিং সম্পন্ন।" }
+          ],
+          en: [
+            { t: "Architecture", d: "Design schema, API routes, and security controls." },
+            { t: "Build & Harden", d: "Develop responsive UI and validated FastAPI endpoints." },
+            { t: "Verify & Deploy", d: "Test headers, inputs, and deploy over HTTPS." }
+          ]
+        },
+        tags: ["Python", "FastAPI", "SQLite", "CSP/HSTS", "REST API"]
+      },
+      {
+        id: "edtech",
+        icon: "🎓",
+        title: { bn: "প্রযুক্তি শিক্ষা ও HSC ICT ল্যাব", en: "Tech Education & HSC ICT Labs" },
+        short: {
+          bn: "Success Byte Academy-র মাধ্যমে শিক্ষার্থীদের হাতে-কলমে HTML, CSS ও প্রোগ্রামিং শেখার ইন্টার‍্যাক্টিভ প্ল্যাটফর্ম।",
+          en: "Hands-on browser coding labs and interactive learning tools built for HSC ICT students."
+        },
+        overview: {
+          bn: "বাংলাদেশের অনেক শিক্ষার্থীর কম্পিউটার নেই, কিন্তু স্মার্টফোন আছে। সেই বাস্তবতাকে কাজে লাগিয়ে ব্রাউজারেই সরাসরি HTML/CSS প্র্যাকটিস করার মতো সহজ, ফ্রি এবং কার্যকর ল্যাব তৈরি করা হয়।",
+          en: "Designed for students without a PC—turning any smartphone browser into an instant, interactive coding classroom for HSC ICT."
+        },
+        deliverables: {
+          bn: [
+            "ইন্টার‍্যাক্টিভ লাইভ HTML প্র্যাকটিস এডিটর ও প্রিভিউ",
+            "বোর্ড পরীক্ষার উপযোগী টেবিল, লিস্ট, লিংক ও ফর্ম লেসন",
+            "স্মার্ট ট্যাগ ও অ্যাট্রিবিউট সাজেশন বার",
+            "সহজ বাংলা ব্যাখ্যা ও ধাপে ধাপে অনুশীলন গাইড",
+            "সম্পূর্ণ ফ্রি GitHub Pages হোস্টিং ও ওপেন অ্যাক্সেস"
+          ],
+          en: [
+            "Interactive live HTML editor and instant preview",
+            "Board-exam aligned table, list, link & form lessons",
+            "Smart tag & attribute auto-suggestion bar",
+            "Clear Bengali explanations and progressive exercises",
+            "Free 24/7 open access hosted on GitHub Pages"
+          ]
+        },
+        process: {
+          bn: [
+            { t: "সিলেবাস বিশ্লেষণ", d: "HSC ICT অধ্যায়ের গুরুত্বপূর্ণ টপিক বাছাই।" },
+            { t: "ল্যাব তৈরি", d: "মোবাইল-বান্ধব এডিটর ও লাইভ উদাহরণ যুক্ত করা।" },
+            { t: "ক্লাসরুম ফিডব্যাক", d: "শিক্ষার্থীদের সমস্যা দেখে নিয়মিত আপডেট।" }
+          ],
+          en: [
+            { t: "Syllabus Mapping", d: "Focus on core HSC ICT exam topics and patterns." },
+            { t: "Lab Build", d: "Create mobile-friendly live practice examples." },
+            { t: "Iteration", d: "Refine features from real student feedback." }
+          ]
+        },
+        tags: ["HTML5", "CSS3", "JavaScript", "EdTech", "HSC ICT"]
       }
     ];
 
     let lang = "bn";
     let currentFilter = "all";
 
-    const grid = document.getElementById("projectsGrid");
+    const homeView = document.getElementById("homeView");
+    const appDetailView = document.getElementById("appDetailView");
+    const serviceDetailView = document.getElementById("serviceDetailView");
+    const projectsGrid = document.getElementById("projectsGrid");
+    const servicesGrid = document.getElementById("servicesGrid");
     const langToggle = document.getElementById("langToggle");
     const menuBtn = document.getElementById("menuBtn");
     const navLinks = document.getElementById("navLinks");
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    const modalClose = document.getElementById("modalClose");
+
+    // Load real logo image if present in images/, otherwise keep clean fallback badge/emoji
+    function hydrateLogos(root = document) {
+      root.querySelectorAll("[data-logo]").forEach(box => {
+        const src = box.dataset.logo;
+        const fallback = box.dataset.fallback || "";
+        if (!src || box.dataset.hydrated === "1") return;
+        box.dataset.hydrated = "1";
+        const img = new Image();
+        img.alt = "Logo";
+        img.onload = () => {
+          box.innerHTML = "";
+          box.appendChild(img);
+        };
+        img.onerror = () => {
+          box.textContent = fallback;
+        };
+        img.src = src;
+      });
+    }
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+
+    function hydrateScreenshots(root = document) {
+      root.querySelectorAll("[data-shot-src]").forEach(card => {
+        const src = card.dataset.shotSrc;
+        const label = card.dataset.shotLabel || "Screenshot";
+        const img = new Image();
+        img.alt = label;
+        img.onload = () => {
+          card.innerHTML = "";
+          card.appendChild(img);
+          card.addEventListener("click", () => {
+            lightboxImg.src = src;
+            lightboxImg.alt = label;
+            lightbox.classList.add("open");
+          });
+        };
+        img.src = src;
+      });
+    }
 
     function renderProjects() {
-      const list = currentFilter === "all" ? PROJECTS : PROJECTS.filter(p => p.category === currentFilter);
-      grid.innerHTML = "";
-      list.forEach(p => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
+      const list = currentFilter === "all" ? APPS : APPS.filter(p => p.category === currentFilter);
+      projectsGrid.innerHTML = list.map(p => `
+        <article class="card">
           <div class="card-top">
-            <div class="card-icon">${p.icon}</div>
+            <div class="app-icon" data-logo="${p.logo}" data-fallback="${p.icon}">${p.icon}</div>
             <span class="badge ${p.status.cls}">${p.status[lang]}</span>
           </div>
           <h3>${p.title[lang]}</h3>
           <p>${p.short[lang]}</p>
-          <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
-          <button type="button" class="card-link" data-id="${p.id}">
-            ${lang === "bn" ? "বিস্তারিত দেখুন →" : "View Details →"}
-          </button>
-        `;
-        card.querySelector(".card-link").addEventListener("click", () => openModal(p));
-        grid.appendChild(card);
+          <div class="tags">${p.tags.slice(0, 4).map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          <div class="card-actions">
+            <a href="#/app/${p.id}" class="btn btn-primary btn-sm">
+              ${lang === "bn" ? "বিস্তারিত পেজ দেখুন →" : "Open Detail Page →"}
+            </a>
+          </div>
+        </article>
+      `).join("");
+      hydrateLogos(projectsGrid);
+    }
+
+    function renderServices() {
+      servicesGrid.innerHTML = SERVICES.map(s => `
+        <article class="card">
+          <div class="app-icon" style="font-size:1.45rem;">${s.icon}</div>
+          <h3>${s.title[lang]}</h3>
+          <p>${s.short[lang]}</p>
+          <div class="tags">${s.tags.slice(0, 4).map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          <div class="card-actions">
+            <a href="#/service/${s.id}" class="btn btn-outline btn-sm">
+              ${lang === "bn" ? "সেবা সম্পর্কে বিস্তারিত →" : "Explore Service →"}
+            </a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderAppDetail(appId) {
+      const app = APPS.find(a => a.id === appId);
+      if (!app) { location.hash = "#/"; return; }
+
+      const others = APPS.filter(a => a.id !== appId).slice(0, 3);
+      const container = document.getElementById("appDetailContent");
+
+      container.innerHTML = `
+        <a href="#/" class="breadcrumb">← ${lang === "bn" ? "হোম পেজে ফিরে যান" : "Back to Home"}</a>
+
+        <div class="detail-hero">
+          <div class="detail-logo" data-logo="${app.logo}" data-fallback="${app.icon}">${app.icon}</div>
+          <div>
+            <span class="badge ${app.status.cls}">${app.status[lang]}</span>
+            <h1>${app.title[lang]}</h1>
+            <p>${app.overview[lang]}</p>
+            <div class="tags" style="margin-bottom:16px;">
+              ${app.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+            </div>
+            <div class="card-actions">
+              ${app.playStoreUrl ? `
+                <a href="${app.playStoreUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-play">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 3.5L14.5 12L4 20.5V3.5Z" fill="#10b981"/>
+                    <path d="M14.5 12L18 9.2L5.8 2.8L14.5 12Z" fill="#38bdf8"/>
+                    <path d="M14.5 12L5.8 21.2L18 14.8L14.5 12Z" fill="#f59e0b"/>
+                    <path d="M18 9.2L20.5 10.6C21.5 11.2 21.5 12.8 20.5 13.4L18 14.8L14.5 12L18 9.2Z" fill="#fb7185"/>
+                  </svg>
+                  <span style="text-align:left;">
+                    <span class="play-sub">${lang === "bn" ? "ডাউনলোড করুন" : "GET IT ON"}</span>
+                    <span class="play-main">Google Play</span>
+                  </span>
+                </a>
+              ` : ""}
+              ${app.externalLink ? `<a href="${app.externalLink}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${lang === "bn" ? "লাইভ ওপেন করুন ↗" : "Launch Live ↗"}</a>` : ""}
+              <a href="#contact" class="btn ${(app.externalLink || app.playStoreUrl) ? "btn-outline" : "btn-primary"}" data-go-contact="1">${app.ctaText[lang]}</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="meta-strip">
+          <div class="meta-box"><span>${lang === "bn" ? "প্ল্যাটফর্ম" : "Platform"}</span><strong>${app.platform[lang]}</strong></div>
+          <div class="meta-box"><span>${lang === "bn" ? "প্রকাশ / অবস্থা" : "Release / Stage"}</span><strong>${app.release[lang]}</strong></div>
+          <div class="meta-box"><span>${lang === "bn" ? "লক্ষ্য ব্যবহারকারী" : "Audience"}</span><strong>${app.audience[lang]}</strong></div>
+          <div class="meta-box"><span>${lang === "bn" ? "নির্মাতা" : "Publisher"}</span><strong>Zenith Byte FH</strong></div>
+        </div>
+
+        <div class="detail-body-grid">
+          <div class="card">
+            <h3>${lang === "bn" ? "মূল ফিচারসমূহ" : "Key Features"}</h3>
+            <ul class="feature-list">
+              ${app.features[lang].map(f => `<li>${f}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="card">
+            <h3>${lang === "bn" ? "গুরুত্বপূর্ণ তথ্য ও রোডম্যাপ" : "Highlights & Roadmap"}</h3>
+            <ul class="feature-list">
+              ${app.highlights[lang].map(h => `<li>${h}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+
+        ${app.screenshots && app.screenshots.length ? `
+          <div class="card gallery-section">
+            <h3>${lang === "bn" ? "অ্যাপ স্ক্রিনশট গ্যালারি" : "App Screenshot Gallery"}</h3>
+            <p style="font-size:0.86rem;color:var(--muted);margin-top:-6px;">
+              ${lang === "bn" ? "বড় করে দেখতে যেকোনো স্ক্রিনশটে ট্যাপ করুন।" : "Tap any screenshot to zoom in."}
+            </p>
+            <div class="gallery-row">
+              ${app.screenshots.map(sc => `
+                <div class="shot-card" data-shot-src="${sc.src}" data-shot-label="${sc.label[lang]}">
+                  <div class="shot-placeholder">
+                    <span class="shot-icon">📱</span>
+                    <strong>${sc.label[lang]}</strong>
+                    <code>${sc.src}</code>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="other-apps">
+          <h3 style="margin-bottom:16px;">${lang === "bn" ? "অন্যান্য অ্যাপ ও প্রজেক্ট" : "More Apps & Projects"}</h3>
+          <div class="grid-3">
+            ${others.map(o => `
+              <article class="card">
+                <div class="card-top">
+                  <div class="app-icon" data-logo="${o.logo}" data-fallback="${o.icon}">${o.icon}</div>
+                  <span class="badge ${o.status.cls}">${o.status[lang]}</span>
+                </div>
+                <h3>${o.title[lang]}</h3>
+                <p>${o.short[lang]}</p>
+                <a href="#/app/${o.id}" class="btn btn-outline btn-sm">${lang === "bn" ? "দেখুন →" : "Open →"}</a>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      hydrateLogos(container);
+      hydrateScreenshots(container);
+      bindContactJump(container);
+    }
+
+    function renderServiceDetail(serviceId) {
+      const s = SERVICES.find(x => x.id === serviceId);
+      if (!s) { location.hash = "#/"; return; }
+
+      const others = SERVICES.filter(x => x.id !== serviceId);
+      const container = document.getElementById("serviceDetailContent");
+
+      container.innerHTML = `
+        <a href="#/" class="breadcrumb">← ${lang === "bn" ? "হোম পেজে ফিরে যান" : "Back to Home"}</a>
+
+        <div class="detail-hero">
+          <div class="detail-logo">${s.icon}</div>
+          <div>
+            <span class="badge badge-dev">${lang === "bn" ? "Zenith Byte FH সেবা" : "Zenith Byte FH Service"}</span>
+            <h1>${s.title[lang]}</h1>
+            <p>${s.overview[lang]}</p>
+            <div class="tags" style="margin-bottom:16px;">
+              ${s.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+            </div>
+            <div class="card-actions">
+              <a href="#contact" class="btn btn-primary" data-go-contact="1">
+                ${lang === "bn" ? "এই সেবা সম্পর্কে যোগাযোগ করুন" : "Inquire About This Service"}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-body-grid">
+          <div class="card">
+            <h3>${lang === "bn" ? "এই সেবায় যা যা থাকছে" : "What’s Included"}</h3>
+            <ul class="feature-list">
+              ${s.deliverables[lang].map(d => `<li>${d}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="card">
+            <h3>${lang === "bn" ? "আমাদের কাজের ধাপ" : "How We Work"}</h3>
+            <div class="step-list">
+              ${s.process[lang].map((st, idx) => `
+                <div class="step-item">
+                  <div class="step-badge">${idx + 1}</div>
+                  <div>
+                    <strong>${st.t}</strong>
+                    <div style="font-size:0.86rem;color:var(--muted);">${st.d}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="other-apps">
+          <h3 style="margin-bottom:16px;">${lang === "bn" ? "অন্যান্য সেবাসমূহ" : "Other Services"}</h3>
+          <div class="grid-3">
+            ${others.map(o => `
+              <article class="card">
+                <div class="app-icon" style="font-size:1.35rem;">${o.icon}</div>
+                <h3>${o.title[lang]}</h3>
+                <p>${o.short[lang]}</p>
+                <a href="#/service/${o.id}" class="btn btn-outline btn-sm">${lang === "bn" ? "বিস্তারিত →" : "Details →"}</a>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      bindContactJump(container);
+    }
+
+    function bindContactJump(root) {
+      root.querySelectorAll("[data-go-contact]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          location.hash = "#/";
+          setTimeout(() => {
+            document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+          }, 80);
+        });
       });
     }
 
-    function openModal(p) {
-      document.getElementById("modalBadge").innerHTML = `<span class="badge ${p.status.cls}">${p.status[lang]}</span>`;
-      document.getElementById("modalTitle").textContent = `${p.icon} ${p.title[lang]}`;
-      document.getElementById("modalDesc").textContent = p.short[lang];
-      document.getElementById("modalFeatures").innerHTML = p.features[lang].map(f => `<li>${f}</li>`).join("");
-      document.getElementById("modalTags").innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join("");
-      document.getElementById("modalLinkWrap").innerHTML = p.link
-        ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${lang === "bn" ? "লাইভ ল্যাব খুলুন ↗" : "Open Live Lab ↗"}</a>`
-        : "";
-      modalBackdrop.classList.add("open");
+    function showView(viewEl) {
+      [homeView, appDetailView, serviceDetailView].forEach(v => v.classList.remove("active"));
+      viewEl.classList.add("active");
     }
 
-    modalClose.addEventListener("click", () => modalBackdrop.classList.remove("open"));
-    modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
-    });
+    function handleRoute() {
+      const hash = location.hash || "#/";
+      if (hash.startsWith("#/app/")) {
+        const id = hash.replace("#/app/", "").trim();
+        renderAppDetail(id);
+        showView(appDetailView);
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } else if (hash.startsWith("#/service/")) {
+        const id = hash.replace("#/service/", "").trim();
+        renderServiceDetail(id);
+        showView(serviceDetailView);
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } else {
+        showView(homeView);
+        if (hash === "#/" || hash === "#home") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (hash.startsWith("#")) {
+          const target = document.querySelector(hash);
+          if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth" }), 50);
+        }
+      }
+      navLinks.classList.remove("open");
+    }
 
+    window.addEventListener("hashchange", handleRoute);
+
+    // Filter tabs
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
@@ -1117,6 +2021,7 @@
       });
     });
 
+    // Language toggle
     function applyLanguage() {
       document.documentElement.lang = lang;
       langToggle.textContent = lang === "bn" ? "EN" : "বাংলা";
@@ -1124,6 +2029,10 @@
         el.textContent = el.dataset[lang];
       });
       renderProjects();
+      renderServices();
+      const hash = location.hash || "#/";
+      if (hash.startsWith("#/app/")) renderAppDetail(hash.replace("#/app/", "").trim());
+      if (hash.startsWith("#/service/")) renderServiceDetail(hash.replace("#/service/", "").trim());
     }
 
     langToggle.addEventListener("click", () => {
@@ -1132,15 +2041,14 @@
     });
 
     menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
-    navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
 
-    // Secure Contact Form (uses FastAPI /api/contact when hosted on Python backend, graceful demo fallback on GitHub Pages)
+    // Secure Contact Form
     const contactForm = document.getElementById("contactForm");
     const formStatus = document.getElementById("formStatus");
 
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (document.getElementById("website_hp").value.trim() !== "") return; // Bot trapped
+      if (document.getElementById("website_hp").value.trim() !== "") return;
 
       const payload = {
         name: document.getElementById("cName").value.trim(),
@@ -1170,17 +2078,22 @@
           contactForm.reset();
           return;
         }
-        throw new Error("API offline");
+        throw new Error("Offline");
       } catch {
         formStatus.style.color = "#7dd3fc";
         formStatus.textContent = lang === "bn"
-          ? "ডেমো মোড: ফর্ম যাচাই সফল হয়েছে ✓ (Python FastAPI সার্ভারে চালালে এটি সরাসরি ডেটাবেজে সেভ হবে।)"
-          : "Demo mode: validation passed ✓ (Run with zenith_byte_backend.py to store securely in SQLite.)";
+          ? "ডেমো মোড: ফর্ম যাচাই সফল হয়েছে ✓ (Python FastAPI সার্ভারে চালালে ডেটাবেজে সেভ হবে।)"
+          : "Demo mode: validation passed ✓ (Deploy with zenith_byte_backend.py to store in SQLite.)";
         contactForm.reset();
       }
     });
 
+    // Initial boot
+    hydrateLogos(document);
     renderProjects();
+    renderServices();
+    handleRoute();
   </script>
 </body>
 </html>
+```
