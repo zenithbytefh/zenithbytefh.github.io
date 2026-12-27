@@ -1,0 +1,195 @@
+/* =========================================================
+   Zenith Byte FH — Premium Motion & FX Pack (Modular CSS)
+   Add in <head>: <link rel="stylesheet" href="motion-fx.css">
+   ========================================================= */
+
+/* 1. Neon Scroll Progress Bar at very top */
+.fx-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 999;
+  background: linear-gradient(90deg, #10b981, #38bdf8, #818cf8, #10b981);
+  background-size: 200% 100%;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+  animation: fxGradientShift 3s linear infinite;
+  pointer-events: none;
+}
+
+/* 2. Interactive Particle Network Canvas Background */
+#fx-particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+/* 3. Slow Drifting Ambient Aurora Orbs */
+.fx-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fx-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.24;
+  animation: fxFloatOrb 18s ease-in-out infinite alternate;
+}
+
+.fx-orb-1 {
+  width: 420px;
+  height: 420px;
+  top: -80px;
+  left: -60px;
+  background: #10b981;
+}
+
+.fx-orb-2 {
+  width: 460px;
+  height: 460px;
+  top: 18%;
+  right: -110px;
+  background: #38bdf8;
+  animation-duration: 22s;
+  animation-delay: -6s;
+}
+
+.fx-orb-3 {
+  width: 360px;
+  height: 360px;
+  bottom: -90px;
+  left: 28%;
+  background: #6366f1;
+  animation-duration: 25s;
+  animation-delay: -11s;
+}
+
+@keyframes fxFloatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(45px, 35px) scale(1.12); }
+  100% { transform: translate(-35px, 55px) scale(0.95); }
+}
+
+/* 4. Animated Shimmer Gradient on Hero Title & Pill */
+.hero h1 .grad {
+  background: linear-gradient(90deg, #10b981, #38bdf8, #818cf8, #10b981);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fxGradientShift 5s ease infinite;
+}
+
+@keyframes fxGradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.brand-logo {
+  animation: fxLogoPulse 4s ease-in-out infinite;
+}
+
+@keyframes fxLogoPulse {
+  0%, 100% { box-shadow: 0 0 18px rgba(16, 185, 129, 0.35); }
+  50% { box-shadow: 0 0 32px rgba(56, 189, 248, 0.65); }
+}
+
+.hero-panel {
+  animation: fxGentleFloat 6s ease-in-out infinite;
+}
+
+@keyframes fxGentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+.pill {
+  position: relative;
+  overflow: hidden;
+}
+
+.pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
+  transform: translateX(-100%);
+  animation: fxShimmer 4.5s infinite;
+}
+
+@keyframes fxShimmer {
+  0% { transform: translateX(-100%); }
+  45%, 100% { transform: translateX(100%); }
+}
+
+/* 5. Scroll Reveal Entrance */
+.fx-reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.97);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fx-reveal.fx-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 6. 3D Tilt & Cursor Spotlight Glow on Cards */
+.card,
+.stat-card,
+.founder-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.fx-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(56, 189, 248, 0.18),
+    rgba(16, 185, 129, 0.08) 42%,
+    transparent 72%
+  );
+  z-index: 0;
+}
+
+.card:hover .fx-spotlight,
+.stat-card:hover .fx-spotlight,
+.founder-card:hover .fx-spotlight {
+  opacity: 1;
+}
+
+.card > *:not(.fx-spotlight),
+.stat-card > *:not(.fx-spotlight),
+.founder-card > *:not(.fx-spotlight) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  .fx-orb, .hero-panel, .brand-logo, .pill::after, .hero h1 .grad, .fx-scroll-progress {
+    animation: none !important;
+  }
+  .fx-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
