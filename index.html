@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Zenith Byte FH — ডিজিটাল উদ্ভাবন ও মোবাইল অ্যাপ স্টুডিও</title>
+  <style>
+    :root {
+      --bg: #050a14;
+      --bg-alt: #0a1222;
+      --card: rgba(15, 23, 42, 0.78);
+      --card-hover: rgba(20, 32, 58, 0.92);
+      --border: rgba(56, 189, 248, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #38bdf8;
+      --warn: #f59e0b;
+      --radius: 18px;
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, 'Noto Sans Bengali', sans-serif;
+      background: radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.14), transparent 38%),
+                  radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.13), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 10, 20, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #031217;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.35);
+    }
+
+    .brand span.sub {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--accent-2);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    nav.links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    nav.links a:hover { color: var(--accent); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-btn {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--accent-2);
+      border: 1px solid var(--border-strong);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #031217;
+      box-shadow: 0 8px 26px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 12px 32px rgba(56, 189, 248, 0.36);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 .grad {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--accent-2);
+    }
+
+    .stat-card span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Hero Side Visual Card */
+    .hero-panel {
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.12), rgba(15, 23, 42, 0.92));
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .live-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stack-row {
+      background: rgba(5, 10, 20, 0.68);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stack-row .title { font-weight: 700; font-size: 0.95rem; }
+    .stack-row .desc { font-size: 0.78rem; color: var(--muted); }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-live { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-dev { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge-design { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+    }
+
+    section.alt {
+      background: rgba(10, 18, 34, 0.65);
+      border-top: 1px solid rgba(56, 189, 248, 0.08);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.08);
+    }
+
+    .sec-head {
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+
+    .sec-head .kicker {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      margin-bottom: 10px;
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Filter Bar */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .filter-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #031217;
+      border-color: transparent;
+    }
+
+    /* Portfolio Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      background: rgba(5, 10, 20, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .card-link {
+      margin-top: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .card-link:hover { color: var(--accent); }
+
+    /* Security Grid */
+    .sec-feature {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .sec-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Founder Card */
+    .founder-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(15, 23, 42, 0.9));
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #031217;
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+      font-weight: 900;
+    }
+
+    /* Contact Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .form-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(5, 10, 20, 0.85);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent-2);
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .form-status {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      min-height: 22px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      background: #0b1324;
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .modal h3 { font-size: 1.4rem; margin-bottom: 8px; }
+    .modal ul {
+      margin: 14px 0 18px 20px;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+    .modal li { margin-bottom: 6px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding-top: 48px; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      nav.links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #070e1c;
+        flex-direction: column;
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--border);
+        align-items: flex-start;
+      }
+      nav.links.open { display: flex; }
+      .menu-btn { display: inline-block; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .founder-card { grid-template-columns: 1fr; text-align: center; }
+      .avatar { margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <div class="brand-logo">ZB</div>
+        <div>
+          Zenith Byte FH
+          <span class="sub" data-bn="বাংলাদেশ · অ্যাপ ও সফটওয়্যার স্টুডিও" data-en="Bangladesh · App & Software Studio">বাংলাদেশ · অ্যাপ ও সফটওয়্যার স্টুডিও</span>
+        </div>
+      </a>
+
+      <nav class="links" id="navLinks">
+        <a href="#apps" data-bn="অ্যাপ ও প্রজেক্ট" data-en="Apps & Projects">অ্যাপ ও প্রজেক্ট</a>
+        <a href="#services" data-bn="সেবাসমূহ" data-en="Services">সেবাসমূহ</a>
+        <a href="#security" data-bn="সিকিউরিটি" data-en="Security">সিকিউরিটি</a>
+        <a href="#about" data-bn="সম্পর্কে" data-en="About">সম্পর্কে</a>
+        <a href="#contact" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button">EN</button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="container hero" id="home">
+      <div>
+        <div class="pill" data-bn="🚀 বাংলাদেশের আধুনিক মোবাইল অ্যাপ ও গেম ডেভেলপমেন্ট কোম্পানি" data-en="🚀 Modern Mobile App & Game Studio from Bangladesh">
+          🚀 বাংলাদেশের আধুনিক মোবাইল অ্যাপ ও গেম ডেভেলপমেন্ট কোম্পানি
+        </div>
+        <h1>
+          <span data-bn="ভবিষ্যতের ডিজিটাল অভিজ্ঞতা গড়ে তুলছে" data-en="Building Next-Generation Digital Products with">ভবিষ্যতের ডিজিটাল অভিজ্ঞতা গড়ে তুলছে</span>
+          <span class="grad">Zenith Byte FH</span>
+        </h1>
+        <p data-bn="মোবাইল অ্যাপ, ইন্টার‍্যাক্টিভ গেম, ফুল-স্ট্যাক নিরাপদ ওয়েব সিস্টেম এবং HSC ICT শিক্ষার্থীদের জন্য আধুনিক শিক্ষামূলক প্ল্যাটফর্ম—সবকিছুই এক ছাদের নিচে।"
+           data-en="Mobile apps, interactive games, security-first full-stack web systems, and modern ICT education platforms—engineered from Barguna, Bangladesh.">
+          মোবাইল অ্যাপ, ইন্টার‍্যাক্টিভ গেম, ফুল-স্ট্যাক নিরাপদ ওয়েব সিস্টেম এবং HSC ICT শিক্ষার্থীদের জন্য আধুনিক শিক্ষামূলক প্ল্যাটফর্ম—সবকিছুই এক ছাদের নিচে।
+        </p>
+
+        <div class="hero-cta">
+          <a href="#apps" class="btn btn-primary" data-bn="আমাদের অ্যাপস দেখুন →" data-en="Explore Our Apps →">আমাদের অ্যাপস দেখুন →</a>
+          <a href="#contact" class="btn btn-outline" data-bn="যোগাযোগ করুন" data-en="Get in Touch">যোগাযোগ করুন</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <strong>2+</strong>
+            <span data-bn="Play Store প্রকাশিত" data-en="Published on Play Store">Play Store প্রকাশিত</span>
+          </div>
+          <div class="stat-card">
+            <strong>3+</strong>
+            <span data-bn="চলমান প্রজেক্ট" data-en="Active Projects">চলমান প্রজেক্ট</span>
+          </div>
+          <div class="stat-card">
+            <strong>100%</strong>
+            <span data-bn="সিকিউরিটি-ফার্স্ট কোড" data-en="Security-First Code">সিকিউরিটি-ফার্স্ট কোড</span>
+          </div>
+          <div class="stat-card">
+            <strong>24/7</strong>
+            <span data-bn="ক্লাউড ও API রেডি" data-en="Cloud & API Ready">ক্লাউড ও API রেডি</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-panel">
+        <div class="panel-top">
+          <span data-bn="সিস্টেম স্ট্যাটাস" data-en="Product Pipeline">সিস্টেম স্ট্যাটাস</span>
+          <span class="live-dot" data-bn="সক্রিয়" data-en="Active">সক্রিয়</span>
+        </div>
+        <div class="stack-list">
+          <div class="stack-row">
+            <div>
+              <div class="title">Love Byte &amp; Islamic Byte</div>
+              <div class="desc" data-bn="Google Play-তে প্রকাশিত" data-en="Live on Google Play">Google Play-তে প্রকাশিত</div>
+            </div>
+            <span class="badge badge-live" data-bn="লাইভ" data-en="Live">লাইভ</span>
+          </div>
+          <div class="stack-row">
+            <div>
+              <div class="title">Pocket Paradox</div>
+              <div class="desc" data-bn="মাল্টিপ্লেয়ার স্ট্র্যাটেজি গেম (Flutter)" data-en="Multiplayer Strategy Game (Flutter)">মাল্টিপ্লেয়ার স্ট্র্যাটেজি গেম (Flutter)</div>
+            </div>
+            <span class="badge badge-dev" data-bn="কোডিং" data-en="In Dev">কোডিং</span>
+          </div>
+          <div class="stack-row">
+            <div>
+              <div class="title">Swachha Bangla (স্বচ্ছ বাংলা)</div>
+              <div class="desc" data-bn="সিভিক ট্রান্সপারেন্সি অ্যাপ" data-en="Civic Transparency Platform">সিভিক ট্রান্সপারেন্সি অ্যাপ</div>
+            </div>
+            <span class="badge badge-design" data-bn="ব্লুপ্রিন্ট" data-en="Blueprint">ব্লুপ্রিন্ট</span>
+          </div>
+          <div class="stack-row">
+            <div>
+              <div class="title">Success Byte Academy</div>
+              <div class="desc" data-bn="HSC HTML লাইভ প্র্যাকটিস ল্যাব" data-en="HSC HTML Live Practice Lab">HSC HTML লাইভ প্র্যাকটিস ল্যাব</div>
+            </div>
+            <span class="badge badge-live" data-bn="অনলাইন" data-en="Online">অনলাইন</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Dynamic Apps & Projects -->
+    <section class="alt" id="apps">
+      <div class="container">
+        <div class="sec-head">
+          <span class="kicker" data-bn="পোর্টফোলিও" data-en="Portfolio">পোর্টফোলিও</span>
+          <h2 data-bn="আমাদের অ্যাপস, গেমস ও উদ্যোগসমূহ" data-en="Our Apps, Games & Initiatives">আমাদের অ্যাপস, গেমস ও উদ্যোগসমূহ</h2>
+          <p data-bn="প্রতিটি প্রজেক্ট বাংলা ও আন্তর্জাতিক ব্যবহারকারীদের কথা মাথায় রেখে আধুনিক Flutter, Firebase এবং নিরাপদ ব্যাকএন্ড আর্কিটেকচারে তৈরি।"
+             data-en="Built with Flutter, Firebase, Cloudflare R2, and security-hardened Python APIs for users in Bangladesh and beyond.">
+            প্রতিটি প্রজেক্ট বাংলা ও আন্তর্জাতিক ব্যবহারকারীদের কথা মাথায় রেখে আধুনিক Flutter, Firebase এবং নিরাপদ ব্যাকএন্ড আর্কিটেকচারে তৈরি।
+          </p>
+        </div>
+
+        <div class="filters" id="filterBar">
+          <button class="filter-btn active" data-filter="all" data-bn="সবগুলো" data-en="All">সবগুলো</button>
+          <button class="filter-btn" data-filter="published" data-bn="প্রকাশিত" data-en="Published">প্রকাশিত</button>
+          <button class="filter-btn" data-filter="development" data-bn="চলমান প্রজেক্ট" data-en="In Progress">চলমান প্রজেক্ট</button>
+          <button class="filter-btn" data-filter="education" data-bn="শিক্ষা" data-en="Education">শিক্ষা</button>
+        </div>
+
+        <div class="grid-3" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <div class="sec-head">
+          <span class="kicker" data-bn="সেবাসমূহ" data-en="Services">সেবাসমূহ</span>
+          <h2 data-bn="আমরা যে প্রযুক্তিসেবা দিয়ে থাকি" data-en="What We Build at Zenith Byte FH">আমরা যে প্রযুক্তিসেবা দিয়ে থাকি</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-icon">📱</div>
+            <h3 data-bn="মোবাইল অ্যাপ ডেভেলপমেন্ট (Flutter)" data-en="Mobile App Development (Flutter)">মোবাইল অ্যাপ ডেভেলপমেন্ট (Flutter)</h3>
+            <p data-bn="দ্রুতগতির, বাংলা ও ইংরেজি সাপোর্টেড Android অ্যাপ তৈরি—অফলাইন সাপোর্ট, AdMob ও ক্লাউড ইন্টিগ্রেশনসহ।"
+               data-en="Fast, bilingual Android apps built with Flutter & Dart featuring offline capability, Firebase sync, and clean AdMob integration.">
+              দ্রুতগতির, বাংলা ও ইংরেজি সাপোর্টেড Android অ্যাপ তৈরি—অফলাইন সাপোর্ট, AdMob ও ক্লাউড ইন্টিগ্রেশনসহ।
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🎮</div>
+            <h3 data-bn="মোবাইল গেম ডিজাইন ও ইঞ্জিন" data-en="Mobile Game Design & Strategy Engines">মোবাইল গেম ডিজাইন ও ইঞ্জিন</h3>
+            <p data-bn="দেশীয় বোর্ড গেম থেকে শুরু করে রিয়েল-টাইম মাল্টিপ্লেয়ার স্ট্র্যাটেজি গেমের সম্পূর্ণ আর্কিটেকচার ও ডেভেলপমেন্ট।"
+               data-en="From classic Bangladeshi board games to real-time multiplayer political and strategy simulations with AI opponents.">
+              দেশীয় বোর্ড গেম থেকে শুরু করে রিয়েল-টাইম মাল্টিপ্লেয়ার স্ট্র্যাটেজি গেমের সম্পূর্ণ আর্কিটেকচার ও ডেভেলপমেন্ট।
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔐</div>
+            <h3 data-bn="নিরাপদ Python (FastAPI) ব্যাকএন্ড ও ওয়েব" data-en="Secure Python (FastAPI) Backends & Web">নিরাপদ Python (FastAPI) ব্যাকএন্ড ও ওয়েব</h3>
+            <p data-bn="SQL ইনজেকশন ও XSS সুরক্ষা, রেট-লিমিটিং, এবং কঠোর ডেটা ভ্যালিডেশনসহ স্কেলেবল ওয়েব ও REST API।"
+               data-en="Production-ready REST APIs and responsive websites hardened with CSP headers, Pydantic validation, and rate limiting.">
+              SQL ইনজেকশন ও XSS সুরক্ষা, রেট-লিমিটিং, এবং কঠোর ডেটা ভ্যালিডেশনসহ স্কেলেবল ওয়েব ও REST API।
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🎓</div>
+            <h3 data-bn="প্রযুক্তি শিক্ষা ও HSC ICT ল্যাব" data-en="Tech Education & HSC ICT Labs">প্রযুক্তি শিক্ষা ও HSC ICT ল্যাব</h3>
+            <p data-bn="Success Byte Academy-র মাধ্যমে শিক্ষার্থীদের হাতে-কলমে HTML, CSS এবং প্রোগ্রামিং শেখার ইন্টার‍্যাক্টিভ প্ল্যাটফর্ম।"
+               data-en="Hands-on interactive browser labs for HSC ICT students through Success Byte Academy.">
+              Success Byte Academy-র মাধ্যমে শিক্ষার্থীদের হাতে-কলমে HTML, CSS এবং প্রোগ্রামিং শেখার ইন্টার‍্যাক্টিভ প্ল্যাটফর্ম।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security Section -->
+    <section class="alt" id="security">
+      <div class="container">
+        <div class="sec-head">
+          <span class="kicker" data-bn="নিরাপত্তা ও মান" data-en="Security & Standards">নিরাপত্তা ও মান</span>
+          <h2 data-bn="কেন Zenith Byte FH-এর আর্কিটেকচার নিরাপদ?" data-en="Engineered with Enterprise-Grade Security">কেন Zenith Byte FH-এর আর্কিটেকচার নিরাপদ?</h2>
+          <p data-bn="পাইথন (FastAPI) ব্যাকএন্ডে প্রতিটি অনুরোধ কঠোর নিরাপত্তা স্তরের মধ্য দিয়ে যাচাই করা হয়।"
+             data-en="Every request through the accompanying Python FastAPI backend passes strict defensive layers.">
+            পাইথন (FastAPI) ব্যাকএন্ডে প্রতিটি অনুরোধ কঠোর নিরাপত্তা স্তরের মধ্য দিয়ে যাচাই করা হয়।
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card sec-feature">
+            <div class="sec-num">01</div>
+            <div>
+              <h3>Security Headers</h3>
+              <p data-bn="CSP, X-Frame-Options (DENY), HSTS ও nosniff হেডার XSS এবং ক্লিকজ্যাকিং প্রতিরোধ করে।"
+                 data-en="CSP, X-Frame-Options: DENY, HSTS, and nosniff headers block XSS and clickjacking attacks.">
+                CSP, X-Frame-Options (DENY), HSTS ও nosniff হেডার XSS এবং ক্লিকজ্যাকিং প্রতিরোধ করে।
+              </p>
+            </div>
+          </div>
+          <div class="card sec-feature">
+            <div class="sec-num">02</div>
+            <div>
+              <h3>Zero SQL Injection</h3>
+              <p data-bn="সকল ডেটাবেজ কুয়েরি Parameterized SQLite/PostgreSQL দিয়ে চালানো হয়, সরাসরি স্ট্রিং যুক্ত করা হয় না।"
+                 data-en="All database operations strictly use parameterized queries—never raw string concatenation.">
+                সকল ডেটাবেজ কুয়েরি Parameterized SQLite/PostgreSQL দিয়ে চালানো হয়, সরাসরি স্ট্রিং যুক্ত করা হয় না।
+              </p>
+            </div>
+          </div>
+          <div class="card sec-feature">
+            <div class="sec-num">03</div>
+            <div>
+              <h3>Rate Limiting &amp; Honeypot</h3>
+              <p data-bn="একই IP থেকে অতিরিক্ত রিকোয়েস্ট আটকাতে Rate Limiter এবং বট স্প্যাম ধরতে লুকানো Honeypot ফিল্ড।"
+                 data-en="Built-in IP rate limiting stops abuse/DDoS bursts, while a hidden honeypot field traps spam bots.">
+                একই IP থেকে অতিরিক্ত রিকোয়েস্ট আটকাতে Rate Limiter এবং বট স্প্যাম ধরতে লুকানো Honeypot ফিল্ড।
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Founder -->
+    <section id="about">
+      <div class="container">
+        <div class="founder-card">
+          <div class="avatar">AH</div>
+          <div>
+            <span class="kicker" style="color:var(--accent);font-size:0.78rem;font-weight:700;letter-spacing:0.12em;" data-bn="প্রতিষ্ঠাতা ও প্রধান ডেভেলপার" data-en="FOUNDER &amp; LEAD DEVELOPER">প্রতিষ্ঠাতা ও প্রধান ডেভেলপার</span>
+            <h2 style="margin:6px 0 8px;" data-bn="মোঃ আবদুল হাদী (Md. Abdul Hadie)" data-en="Md. Abdul Hadie">মোঃ আবদুল হাদী (Md. Abdul Hadie)</h2>
+            <p style="color:#cbd5e1;font-size:0.95rem;"
+               data-bn="বরগুনা সদর, বাংলাদেশ থেকে পরিচালিত Zenith Byte FH-এর প্রতিষ্ঠাতা, একক মোবাইল অ্যাপ ডেভেলপার এবং বিজ্ঞান ও HSC ICT শিক্ষক। লক্ষ্য হলো বাংলাভাষী মানুষ ও শিক্ষার্থীদের জন্য সহজ, নিরাপদ ও কার্যকর ডিজিটাল পণ্য তৈরি করা।"
+               data-en="Founder and solo mobile app developer of Zenith Byte FH, based in Barguna Sadar, Bangladesh, alongside teaching Science and HSC ICT. Focused on building practical, secure, Bengali-first software and educational tools.">
+              বরগুনা সদর, বাংলাদেশ থেকে পরিচালিত Zenith Byte FH-এর প্রতিষ্ঠাতা, একক মোবাইল অ্যাপ ডেভেলপার এবং বিজ্ঞান ও HSC ICT শিক্ষক। লক্ষ্য হলো বাংলাভাষী মানুষ ও শিক্ষার্থীদের জন্য সহজ, নিরাপদ ও কার্যকর ডিজিটাল পণ্য তৈরি করা।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="alt" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <span class="kicker" style="color:var(--accent);font-size:0.8rem;font-weight:700;letter-spacing:0.12em;" data-bn="যোগাযোগ" data-en="CONTACT">যোগাযোগ</span>
+          <h2 style="font-size:2rem;margin:8px 0 12px;" data-bn="আপনার প্রজেক্ট বা মতামত আমাদের জানান" data-en="Let’s Build Something Impactful Together">আপনার প্রজেক্ট বা মতামত আমাদের জানান</h2>
+          <p style="color:var(--muted);margin-bottom:20px;"
+             data-bn="নতুন অ্যাপ আইডিয়া, সহযোগিতা, কিংবা Success Byte Academy সম্পর্কে জানতে নিচের ফর্মটি পূরণ করুন। এটি সরাসরি Python FastAPI ব্যাকএন্ড (/api/contact)-এর সাথে যুক্ত হতে পারে।"
+             data-en="Reach out for app collaborations, inquiries, or Success Byte Academy details. Ready to wire directly to the Python FastAPI /api/contact endpoint.">
+            নতুন অ্যাপ আইডিয়া, সহযোগিতা, কিংবা Success Byte Academy সম্পর্কে জানতে নিচের ফর্মটি পূরণ করুন। এটি সরাসরি Python FastAPI ব্যাকএন্ড (/api/contact)-এর সাথে যুক্ত হতে পারে।
+          </p>
+          <div class="card" style="padding:18px;">
+            <p style="color:#cbd5e1;font-size:0.9rem;">
+              📍 <strong data-bn="ঠিকানা:" data-en="Location:">ঠিকানা:</strong> <span data-bn="বরগুনা সদর, বাংলাদেশ" data-en="Barguna Sadar, Bangladesh">বরগুনা সদর, বাংলাদেশ</span><br>
+              🌐 <strong data-bn="শিক্ষা ল্যাব:" data-en="HTML Lab:">শিক্ষা ল্যাব:</strong> <a href="https://success-byte-academy.github.io/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-2);">success-byte-academy.github.io</a>
+            </p>
+          </div>
+        </div>
+
+        <form class="form-box" id="contactForm" novalidate>
+          <!-- Honeypot anti-spam field -->
+          <input type="text" id="website_hp" name="website" class="hp-field" tabindex="-1" autocomplete="off">
+
+          <div class="field">
+            <label for="cName" data-bn="আপনার নাম" data-en="Your Name">আপনার নাম</label>
+            <input type="text" id="cName" required minlength="2" maxlength="80" placeholder="যেমন: মোঃ রাফি">
+          </div>
+          <div class="field">
+            <label for="cEmail" data-bn="ইমেইল ঠিকানা" data-en="Email Address">ইমেইল ঠিকানা</label>
+            <input type="email" id="cEmail" required placeholder="name@example.com">
+          </div>
+          <div class="field">
+            <label for="cTopic" data-bn="বিষয়" data-en="Topic">বিষয়</label>
+            <select id="cTopic">
+              <option value="app" data-bn="মোবাইল অ্যাপ / গেম" data-en="Mobile App / Game">মোবাইল অ্যাপ / গেম</option>
+              <option value="academy" data-bn="Success Byte Academy (HSC ICT)" data-en="Success Byte Academy (HSC ICT)">Success Byte Academy (HSC ICT)</option>
+              <option value="collab" data-bn="ব্যবসায়িক সহযোগিতা" data-en="Business Collaboration">ব্যবসায়িক সহযোগিতা</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cMsg" data-bn="বার্তা" data-en="Message">বার্তা</label>
+            <textarea id="cMsg" rows="4" required minlength="10" maxlength="1000" placeholder="আপনার বার্তা লিখুন..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" data-bn="নিরাপদে বার্তা পাঠান" data-en="Send Secure Message">নিরাপদে বার্তা পাঠান</button>
+          <div class="form-status" id="formStatus"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 <strong>Zenith Byte FH Company</strong> · <span data-bn="সর্বস্বত্ব সংরক্ষিত" data-en="All rights reserved">সর্বস্বত্ব সংরক্ষিত</span></div>
+      <div data-bn="নির্মিত: HTML5 · CSS3 · JavaScript · Python FastAPI" data-en="Built with HTML5 · CSS3 · JavaScript · Python FastAPI">নির্মিত: HTML5 · CSS3 · JavaScript · Python FastAPI</div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div id="modalBadge" style="margin-bottom:10px;"></div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc" style="color:var(--muted);font-size:0.94rem;"></p>
+      <ul id="modalFeatures"></ul>
+      <div class="tags" id="modalTags"></div>
+      <div id="modalLinkWrap" style="margin-top:18px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: "love-byte",
+        icon: "❤️",
+        category: "published",
+        status: { bn: "প্রকাশিত (Play Store)", en: "Published (Play Store)", cls: "badge-live" },
+        title: { bn: "Love Byte", en: "Love Byte" },
+        short: {
+          bn: "Google Play-তে প্রকাশিত (অক্টোবর ২০২৬) Zenith Byte FH-এর জনপ্রিয় মোবাইল অ্যাপ।",
+          en: "Published on Google Play (Oct 2026) — a flagship consumer mobile app from Zenith Byte FH."
+        },
+        features: {
+          bn: ["Google Play Store-এ লাইভ", "স্মুথ ও লাইটওয়েট পারফরম্যান্স", "ব্যবহারবান্ধব ও আধুনিক UI"],
+          en: ["Live on Google Play Store", "Smooth, lightweight performance", "Clean, user-friendly mobile UI"]
+        },
+        tags: ["Flutter", "Android", "Google Play", "AdMob"]
+      },
+      {
+        id: "islamic-byte",
+        icon: "🌙",
+        category: "published",
+        status: { bn: "প্রকাশিত (Play Store)", en: "Published (Play Store)", cls: "badge-live" },
+        title: { bn: "Islamic Byte", en: "Islamic Byte" },
+        short: {
+          bn: "Google Play-তে প্রকাশিত (নভেম্বর ২০২৬) ইসলামিক তথ্য ও দৈনন্দিন সহায়ক মোবাইল অ্যাপ।",
+          en: "Published on Google Play (Nov 2026) — an everyday Islamic companion and utility app."
+        },
+        features: {
+          bn: ["Google Play Store-এ লাইভ", "বাংলা ও সহজ নেভিগেশন", "দ্রুত লোডিং ও কম ডেটা ব্যবহার"],
+          en: ["Live on Google Play Store", "Simple Bengali-first navigation", "Fast loading with minimal data usage"]
+        },
+        tags: ["Flutter", "Android", "Google Play", "Bengali"]
+      },
+      {
+        id: "pocket-paradox",
+        icon: "♟️",
+        category: "development",
+        status: { bn: "কোডিং চলমান", en: "In Development", cls: "badge-dev" },
+        title: { bn: "Pocket Paradox (পকেট প্যারাডক্স)", en: "Pocket Paradox" },
+        short: {
+          bn: "মাল্টিপ্লেয়ার পলিটিক্যাল ও স্পাই স্ট্র্যাটেজি গেম—ডিপ্লোম্যাসি, অস্ত্র চুক্তি এবং Exile ও Comeback মোডসহ।",
+          en: "Multiplayer political & espionage strategy game with live diplomacy, GPI ranking, and Exile & Comeback Mode."
+        },
+        features: {
+          bn: ["রিয়েল-টাইম ডিপ্লোম্যাসি ও GPI র‍্যাংকিং", "১০% জনসমর্থনে Exile ও ৬০%-এ ক্ষমতায় প্রত্যাবর্তন", "Flutter ৫-ট্যাব ওয়ার রুম আর্কিটেকচার"],
+          en: ["Real-time diplomacy & Global Power Index", "Exile & Comeback mechanic at 10% / 60% support", "5-tab Flutter war-room shell architecture"]
+        },
+        tags: ["Flutter", "Multiplayer", "Strategy", "Firebase"]
+      },
+      {
+        id: "guti-royality",
+        icon: "🎲",
+        category: "development",
+        status: { bn: "ব্লুপ্রিন্ট প্রস্তুত", en: "Blueprint Ready", cls: "badge-design" },
+        title: { bn: "Guti Royality (4-in-1)", en: "Guti Royality (4-in-1)" },
+        short: {
+          bn: "১৬ গুটি, ১২ গুটি, বাঘ-ছাগল ও ৬ গুটি—১০০% অফলাইন এবং ৩ স্তরের AI সহ ক্লাসিক বোর্ড গেম অ্যাপ।",
+          en: "Four traditional games (16 Guti, 12 Guti, Bagh-Chal, 6 Guti) with 100% offline play and 3-tier AI."
+        },
+        features: {
+          bn: ["১০০% অফলাইন ও ২-প্লেয়ার পাস-অ্যান্ড-প্লে", "সহজ, মধ্যম ও কঠিন AI মোড", "বাংলা ও ইংরেজি তাৎক্ষণিক ভাষা পরিবর্তন"],
+          en: ["100% offline + 2-player Pass & Play", "Easy, Medium & Hard AI tiers", "Instant Bengali / English toggle"]
+        },
+        tags: ["Flutter", "Offline", "Board Game", "Bilingual"]
+      },
+      {
+        id: "swachha-bangla",
+        icon: "🛡️",
+        category: "development",
+        status: { bn: "ব্লুপ্রিন্ট সম্পন্ন", en: "Blueprint Complete", cls: "badge-design" },
+        title: { bn: "Swachha Bangla (স্বচ্ছ বাংলা)", en: "Swachha Bangla" },
+        short: {
+          bn: "নাগরিক স্বচ্ছতা ও সরকারি সেবার ফি/সময় তুলনার আধুনিক প্ল্যাটফর্ম—Privacy-by-Design আর্কিটেকচারসহ।",
+          en: "Civic transparency & public-service fee/timeline comparison app built with Privacy-by-Design."
+        },
+        features: {
+          bn: ["বেনামী ট্র্যাকিং কোড ও RTI PDF জেনারেটর", "ফটো ব্লার, মেটাডেটা ক্লিনিং ও ভয়েস পিচ মাস্কিং", "Firebase Firestore ও Cloudflare R2 স্টোরেজ"],
+          en: ["Anonymous tracking codes & RTI PDF generator", "Photo blur, metadata cleaning & pitch-masked voice", "Firebase Firestore & Cloudflare R2 backend"]
+        },
+        tags: ["Firebase", "Cloudflare R2", "Privacy", "Civic Tech"]
+      },
+      {
+        id: "success-byte",
+        icon: "💻",
+        category: "education",
+        status: { bn: "অনলাইনে লাইভ", en: "Live Online", cls: "badge-live" },
+        title: { bn: "Success Byte Academy", en: "Success Byte Academy" },
+        short: {
+          bn: "HSC ICT শিক্ষার্থীদের জন্য মোবাইল-বান্ধব লাইভ HTML প্র্যাকটিস এডিটর ও স্মার্ট ট্যাগ সাজেশন ল্যাব।",
+          en: "Mobile-friendly live HTML practice lab with smart tag suggestions built for HSC ICT students."
+        },
+        features: {
+          bn: ["GitHub Pages-এ ১০০% ফ্রিতে হোস্ট করা", "স্মার্ট অ্যাট্রিবিউট সাজেশন ও মাল্টি-ট্যাব প্রিভিউ", "বোর্ড পরীক্ষার HTML লেসন ও প্র্যাকটিস উদাহরণ"],
+          en: ["Hosted free on GitHub Pages", "Smart attribute suggestions & multi-tab preview", "HSC board-focused HTML lessons & examples"]
+        },
+        tags: ["HTML5", "JavaScript", "EdTech", "GitHub Pages"],
+        link: "https://success-byte-academy.github.io/"
+      }
+    ];
+
+    let lang = "bn";
+    let currentFilter = "all";
+
+    const grid = document.getElementById("projectsGrid");
+    const langToggle = document.getElementById("langToggle");
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+
+    function renderProjects() {
+      const list = currentFilter === "all" ? PROJECTS : PROJECTS.filter(p => p.category === currentFilter);
+      grid.innerHTML = "";
+      list.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="card-icon">${p.icon}</div>
+            <span class="badge ${p.status.cls}">${p.status[lang]}</span>
+          </div>
+          <h3>${p.title[lang]}</h3>
+          <p>${p.short[lang]}</p>
+          <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          <button type="button" class="card-link" data-id="${p.id}">
+            ${lang === "bn" ? "বিস্তারিত দেখুন →" : "View Details →"}
+          </button>
+        `;
+        card.querySelector(".card-link").addEventListener("click", () => openModal(p));
+        grid.appendChild(card);
+      });
+    }
+
+    function openModal(p) {
+      document.getElementById("modalBadge").innerHTML = `<span class="badge ${p.status.cls}">${p.status[lang]}</span>`;
+      document.getElementById("modalTitle").textContent = `${p.icon} ${p.title[lang]}`;
+      document.getElementById("modalDesc").textContent = p.short[lang];
+      document.getElementById("modalFeatures").innerHTML = p.features[lang].map(f => `<li>${f}</li>`).join("");
+      document.getElementById("modalTags").innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join("");
+      document.getElementById("modalLinkWrap").innerHTML = p.link
+        ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${lang === "bn" ? "লাইভ ল্যাব খুলুন ↗" : "Open Live Lab ↗"}</a>`
+        : "";
+      modalBackdrop.classList.add("open");
+    }
+
+    modalClose.addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderProjects();
+      });
+    });
+
+    function applyLanguage() {
+      document.documentElement.lang = lang;
+      langToggle.textContent = lang === "bn" ? "EN" : "বাংলা";
+      document.querySelectorAll("[data-bn]").forEach(el => {
+        el.textContent = el.dataset[lang];
+      });
+      renderProjects();
+    }
+
+    langToggle.addEventListener("click", () => {
+      lang = lang === "bn" ? "en" : "bn";
+      applyLanguage();
+    });
+
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+    // Secure Contact Form (uses FastAPI /api/contact when hosted on Python backend, graceful demo fallback on GitHub Pages)
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (document.getElementById("website_hp").value.trim() !== "") return; // Bot trapped
+
+      const payload = {
+        name: document.getElementById("cName").value.trim(),
+        email: document.getElementById("cEmail").value.trim(),
+        topic: document.getElementById("cTopic").value,
+        message: document.getElementById("cMsg").value.trim(),
+        website: ""
+      };
+
+      if (payload.name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) || payload.message.length < 10) {
+        formStatus.style.color = "#fca5a5";
+        formStatus.textContent = lang === "bn"
+          ? "অনুগ্রহ করে সঠিক নাম, ইমেইল এবং কমপক্ষে ১০ অক্ষরের বার্তা লিখুন।"
+          : "Please enter a valid name, email, and at least a 10-character message.";
+        return;
+      }
+
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          formStatus.style.color = "#6ee7b7";
+          formStatus.textContent = lang === "bn" ? "ধন্যবাদ! আপনার বার্তাটি নিরাপদে সংরক্ষিত হয়েছে ✓" : "Thank you! Your message has been securely saved ✓";
+          contactForm.reset();
+          return;
+        }
+        throw new Error("API offline");
+      } catch {
+        formStatus.style.color = "#7dd3fc";
+        formStatus.textContent = lang === "bn"
+          ? "ডেমো মোড: ফর্ম যাচাই সফল হয়েছে ✓ (Python FastAPI সার্ভারে চালালে এটি সরাসরি ডেটাবেজে সেভ হবে।)"
+          : "Demo mode: validation passed ✓ (Run with zenith_byte_backend.py to store securely in SQLite.)";
+        contactForm.reset();
+      }
+    });
+
+    renderProjects();
+  </script>
+</body>
+</html>
