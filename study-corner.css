@@ -1,0 +1,299 @@
+/* =========================================================
+   Zenith Byte FH — পড়াশোনার কর্নার (Study Corner Styles)
+   File: study-corner.css
+   ========================================================= */
+
+#study-corner {
+  padding: 64px 0 36px;
+}
+
+.sc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.sc-eyebrow {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent, #10b981);
+  margin-bottom: 6px;
+}
+
+.sc-head h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.25;
+}
+
+.sc-sub {
+  color: var(--muted, #94a3b8);
+  font-size: 0.92rem;
+  margin-top: 6px;
+}
+
+.sc-window-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-2, #38bdf8);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  white-space: nowrap;
+}
+
+/* Class group tabs */
+.sc-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sc-group-btn {
+  padding: 10px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border, rgba(56, 189, 248, 0.22));
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text, #f8fafc);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sc-group-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong, rgba(56, 189, 248, 0.45));
+}
+
+.sc-group-btn.is-active {
+  color: #03131d;
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--accent, #10b981), var(--accent-2, #38bdf8));
+  box-shadow: 0 10px 26px rgba(16, 185, 129, 0.28);
+}
+
+/* Subject filter pills */
+.sc-subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.sc-subject-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border, rgba(56, 189, 248, 0.22));
+  background: rgba(15, 23, 42, 0.56);
+  color: var(--muted, #cbd5e1);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.sc-subject-btn:hover {
+  color: var(--text, #f8fafc);
+  border-color: var(--border-strong, rgba(56, 189, 248, 0.45));
+}
+
+.sc-subject-btn.is-active {
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.16);
+}
+
+/* Progress summary bar */
+.sc-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border, rgba(56, 189, 248, 0.16));
+  font-size: 0.86rem;
+  color: var(--muted, #94a3b8);
+}
+
+.sc-summary strong {
+  color: var(--text, #f8fafc);
+}
+
+/* Task cards grid */
+.sc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.sc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--card, rgba(15, 23, 42, 0.82));
+  border: 1px solid var(--border, rgba(56, 189, 248, 0.18));
+  transition: transform 0.22s ease, border-color 0.22s ease, opacity 0.22s ease;
+}
+
+.sc-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong, rgba(56, 189, 248, 0.45));
+}
+
+.sc-card.is-done {
+  opacity: 0.72;
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.sc-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sc-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sc-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--accent-2, #38bdf8);
+}
+
+.sc-pill.is-class {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+}
+
+.sc-pill.is-today {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.sc-date {
+  font-size: 0.76rem;
+  color: var(--muted, #94a3b8);
+  font-weight: 600;
+}
+
+.sc-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--text, #f8fafc);
+}
+
+.sc-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted, #cbd5e1);
+  flex: 1;
+}
+
+.sc-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.sc-done-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.1);
+  color: #6ee7b7;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.sc-card.is-done .sc-done-btn {
+  background: #10b981;
+  color: #032018;
+  border-color: #10b981;
+}
+
+.sc-link-btn {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-2, #38bdf8);
+  text-decoration: none;
+}
+
+.sc-link-btn:hover {
+  text-decoration: underline;
+}
+
+.sc-empty {
+  grid-column: 1 / -1;
+  padding: 36px 18px;
+  text-align: center;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.56);
+  border: 1px dashed rgba(148, 163, 184, 0.32);
+  color: var(--muted, #94a3b8);
+  font-size: 0.94rem;
+}
+
+/* Light theme compatibility */
+body[data-zb-theme="light"] .sc-group-btn:not(.is-active),
+body[data-zb-theme="light"] .sc-subject-btn:not(.is-active),
+body[data-zb-theme="light"] .sc-card,
+body[data-zb-theme="light"] .sc-summary,
+body[data-zb-theme="light"] .sc-empty {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+}
+
+body[data-zb-theme="light"] .sc-desc {
+  color: #334155;
+}
+
+/* Mobile polish */
+@media (max-width: 640px) {
+  .sc-subjects {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sc-group-btn {
+    padding: 9px 14px;
+    font-size: 0.86rem;
+  }
+}
